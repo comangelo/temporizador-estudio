@@ -14,6 +14,9 @@ import { manualUrl } from "@/utils/manual";
 // Otra app de safeSingleMark: el referrer permite ver en Play Console las descargas que llegan desde aquí.
 const CRONALIA_URL = "https://play.google.com/store/apps/details?id=com.safesinglemark.cronalia&referrer=utm_source%3Datalaya%26utm_medium%3Dsettings";
 
+// Cronalia solo existe para Android: la tarjeta no se muestra en iPhone ni en el ordenador.
+const IS_ANDROID = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
+
 const ThemeCtx = createContext({});
 
 /** Panel lateral (ordenador) o pantalla normal (móvil, modo app). */
@@ -219,7 +222,7 @@ export function SettingsSheet({
               <Sparkles className="w-4 h-4" /> {t("whatsNewLink")}
             </button>
           )}
-          {(
+          {IS_ANDROID && (
             <a href={CRONALIA_URL} target="_blank" rel="noopener"
               className={`mt-3 flex items-center gap-3 rounded-xl px-3 py-2.5 ${c.chip}`}
               data-testid="settings-cronalia-promo">
