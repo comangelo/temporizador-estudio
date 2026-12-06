@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import {
   Settings, Timer, Mic, Sparkles, Clock, MessageCircleQuestion,
-  CalendarClock, Bell, Volume2, Vibrate, MonitorPlay, Sun, Moon, Check, BookOpen, Palette, Languages, ArrowRight, ExternalLink,
+  CalendarClock, Bell, Volume2, Vibrate, MonitorPlay, Sun, Moon, Check, BookOpen, Palette, Languages, ArrowRight, ExternalLink, Smartphone,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Slider } from "@/components/ui/slider";
@@ -16,6 +16,10 @@ const CRONALIA_URL = "https://play.google.com/store/apps/details?id=com.safesing
 
 // Cronalia solo existe para Android: la tarjeta no se muestra en iPhone ni en el ordenador.
 const IS_ANDROID = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
+// Versión para iPhone y iPad (Kalebtec Studio, colaborador): solo se muestra en iPhone y iPad.
+const IOS_APP_URL = "https://apps.apple.com/es/app/temporizador-estudio-semanal/id6843037322";
+const IS_IOS = typeof navigator !== "undefined" &&
+  (/iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (/Macintosh/i.test(navigator.userAgent || "") && navigator.maxTouchPoints > 1));
 
 const ThemeCtx = createContext({});
 
@@ -231,6 +235,18 @@ export function SettingsSheet({
                 <span className={`block text-[11px] uppercase tracking-wide ${c.muted}`}>{t("moreAppsTitle")}</span>
                 <span className={`block text-sm leading-snug ${c.text}`}>{t("cronaliaPromo")}</span>
                 <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-500">{t("cronaliaCta")} <ExternalLink className="w-3 h-3" /></span>
+              </span>
+            </a>
+          )}
+          {IS_IOS && (
+            <a href={IOS_APP_URL} target="_blank" rel="noopener"
+              className={`mt-3 flex items-center gap-3 rounded-xl px-3 py-2.5 ${c.chip}`}
+              data-testid="settings-ios-app">
+              <span className="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center bg-brand-500 text-white"><Smartphone className="w-5 h-5" /></span>
+              <span className="flex-1 min-w-0">
+                <span className={`block text-[11px] uppercase tracking-wide ${c.muted}`}>{t("iosAppTitle")}</span>
+                <span className={`block text-sm leading-snug ${c.text}`}>{t("iosAppPromo")}</span>
+                <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-500">{t("iosAppCta")} <ExternalLink className="w-3 h-3" /></span>
               </span>
             </a>
           )}
