@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import {
   Settings, Timer, Mic, Sparkles, Clock, MessageCircleQuestion,
-  CalendarClock, Bell, Volume2, Vibrate, MonitorPlay, Sun, Moon, Check, BookOpen, Palette, Languages, ArrowRight,
+  CalendarClock, Bell, Volume2, Vibrate, MonitorPlay, Sun, Moon, Check, BookOpen, Palette, Languages, ArrowRight, ExternalLink,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Slider } from "@/components/ui/slider";
@@ -10,6 +10,9 @@ import { LAYOUTS } from "@/components/PresentationMode";
 import { darkThemes, lightThemes } from "@/utils/darkThemes";
 import { t, LANGUAGES, currentLanguage, setLanguage, currentPtVariant, setPtVariant } from "@/i18n";
 import { manualUrl } from "@/utils/manual";
+
+// Otra app de safeSingleMark: el referrer permite ver en Play Console las descargas que llegan desde aquí.
+const CRONALIA_URL = "https://play.google.com/store/apps/details?id=com.safesinglemark.cronalia&referrer=utm_source%3Datalaya%26utm_medium%3Dsettings";
 
 const ThemeCtx = createContext({});
 
@@ -215,6 +218,18 @@ export function SettingsSheet({
             <button onClick={onOpenWhatsNew} className="mt-2 ml-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:text-brand-600" data-testid="settings-whats-new">
               <Sparkles className="w-4 h-4" /> {t("whatsNewLink")}
             </button>
+          )}
+          {!inline && (
+            <a href={CRONALIA_URL} target="_blank" rel="noopener"
+              className={`mt-3 flex items-center gap-3 rounded-xl px-3 py-2.5 ${c.chip}`}
+              data-testid="settings-cronalia-promo">
+              <img src="/cronalia-icon.png" alt="" className="w-10 h-10 rounded-xl shrink-0" />
+              <span className="flex-1 min-w-0">
+                <span className={`block text-[11px] uppercase tracking-wide ${c.muted}`}>{t("moreAppsTitle")}</span>
+                <span className={`block text-sm leading-snug ${c.text}`}>{t("cronaliaPromo")}</span>
+                <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-500">{t("cronaliaCta")} <ExternalLink className="w-3 h-3" /></span>
+              </span>
+            </a>
           )}
           <div className={`mt-4 grid grid-cols-4 gap-1 rounded-xl p-1 ${c.tabs}`} role="tablist">
             {SETTINGS_TABS.map((tb) => {
