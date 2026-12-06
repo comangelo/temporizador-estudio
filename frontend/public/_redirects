@@ -1,5 +1,8 @@
 # Verificación de la app Android (también para subidas manuales, que omiten .well-known)
 /.well-known/assetlinks.json  /assetlinks.json  200!
 
+# Enlace para compartir la app (lleva a Google Play o al App Store según el móvil)
+/app  /app.html  200
+
 # Aplicación de una sola página
 /*  /index.html  200

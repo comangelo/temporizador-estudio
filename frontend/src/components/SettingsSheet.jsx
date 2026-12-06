@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import {
   Settings, Timer, Mic, Sparkles, Clock, MessageCircleQuestion,
-  CalendarClock, Bell, Volume2, Vibrate, MonitorPlay, Sun, Moon, Check, BookOpen, Palette, Languages, ArrowRight, ExternalLink,
+  CalendarClock, Bell, Volume2, Vibrate, MonitorPlay, Sun, Moon, Check, BookOpen, Palette, Languages, ArrowRight, ExternalLink, Share2,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Slider } from "@/components/ui/slider";
@@ -10,6 +10,7 @@ import { LAYOUTS } from "@/components/PresentationMode";
 import { darkThemes, lightThemes } from "@/utils/darkThemes";
 import { t, LANGUAGES, currentLanguage, setLanguage, currentPtVariant, setPtVariant } from "@/i18n";
 import { manualUrl } from "@/utils/manual";
+import { toast as sonner } from "sonner";
 
 // Otra app de safeSingleMark: el referrer permite ver en Play Console las descargas que llegan desde aquí.
 const CRONALIA_URL = "https://play.google.com/store/apps/details?id=com.safesinglemark.cronalia&referrer=utm_source%3Datalaya%26utm_medium%3Dsettings";
@@ -20,6 +21,20 @@ const IS_ANDROID = typeof navigator !== "undefined" && /Android/i.test(navigator
 const IOS_APP_URL = "https://apps.apple.com/es/app/temporizador-estudio-semanal/id6843037322";
 const IS_IOS = typeof navigator !== "undefined" &&
   (/iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (/Macintosh/i.test(navigator.userAgent || "") && navigator.maxTouchPoints > 1));
+
+// Enlace neutro para compartir: la página /app lleva a Google Play o al App Store según el móvil.
+const SHARE_URL = `https://temporizador-estudio.vercel.app/app?ref=${IS_ANDROID ? "android_app" : IS_IOS ? "ios_web" : "web"}`;
+
+async function shareApp() {
+  const text = t("shareAppText");
+  try {
+    if (navigator.share) { await navigator.share({ title: "Temporizador Estudio", text, url: SHARE_URL }); return; }
+  } catch (e) {
+    if (e && e.name === "AbortError") return; // el usuario cerró el menú
+  }
+  try { await navigator.clipboard.writeText(`${text} ${SHARE_URL}`); sonner.success(t("linkCopied")); }
+  catch { window.prompt(t("shareApp"), SHARE_URL); }
+}
 
 const ThemeCtx = createContext({});
 
@@ -250,6 +265,11 @@ export function SettingsSheet({
               </span>
             </a>
           )}
+          <button onClick={shareApp}
+            className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold bg-brand-500 text-white hover:bg-brand-600"
+            data-testid="settings-share-app">
+            <Share2 className="w-4 h-4" /> {t("shareApp")}
+          </button>
           <div className={`mt-4 grid grid-cols-4 gap-1 rounded-xl p-1 ${c.tabs}`} role="tablist">
             {SETTINGS_TABS.map((tb) => {
               const Icon = tb.icon;

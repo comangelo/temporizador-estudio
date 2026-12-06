@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporizador Estudio – Descargar la app</title>
+<meta name="description" content="Conduce el estudio a tiempo. Descarga la app gratis para tu móvil.">
+<meta property="og:title" content="Temporizador Estudio">
+<meta property="og:description" content="Conduce el estudio a tiempo. Descarga la app gratis para tu móvil.">
+<meta property="og:image" content="https://temporizador-estudio.vercel.app/icon-512.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon-48.png">
+<meta name="theme-color" content="#f97316">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: #f8fafc; color: #0f172a; padding: 24px; }
+  main { width: 100%; max-width: 380px; text-align: center; }
+  img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  h1 { font-size: 22px; margin: 18px 0 6px; }
+  p { margin: 0 0 22px; color: #64748b; font-size: 15px; line-height: 1.45; }
+  a.btn { display: block; padding: 14px 16px; margin: 10px 0; border-radius: 14px; text-decoration: none;
+          font-weight: 600; font-size: 16px; background: #f97316; color: #fff; }
+  a.btn.alt { background: #e2e8f0; color: #0f172a; }
+  a.web { display: inline-block; margin-top: 14px; color: #64748b; font-size: 14px; }
+  .hidden { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #18181b; color: #f4f4f5; }
+    p, a.web { color: #a1a1aa; }
+    a.btn.alt { background: #3f3f46; color: #f4f4f5; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icon-192.png" alt="">
+  <h1 id="title">Temporizador Estudio</h1>
+  <p id="lead">Conduce el estudio a tiempo. Gratis y sin anuncios.</p>
+  <a class="btn" id="play" href="#">Descargar para Android</a>
+  <a class="btn alt" id="ios" href="#">Descargar para iPhone y iPad</a>
+  <a class="web" id="web" href="/">Usar en el navegador</a>
+</main>
+<script>
+(function () {
+  // Página neutra para compartir la app: lleva a cada móvil a su tienda.
+  // ?ref=ios_app / android_app / web indica desde dónde se compartió (se ve en Google Play Console).
+  var q = new URLSearchParams(location.search);
+  var ref = (q.get("ref") || "share").toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 20) || "share";
+  var PLAY = "https://play.google.com/store/apps/details?id=com.comangelo.temporizadorestudio&referrer=" +
+             encodeURIComponent("utm_source=" + ref + "&utm_medium=share");
+  var IOS = "https://apps.apple.com/es/app/temporizador-estudio-semanal/id6843037322";
+
+  var lang = (navigator.language || "es").slice(0, 2);
+  var T = {
+    en: ["Run the study on time. Free and ad-free.", "Download for Android", "Download for iPhone and iPad", "Use in the browser"],
+    pt: ["Dirija o estudo no tempo certo. Grátis e sem anúncios.", "Baixar para Android", "Baixar para iPhone e iPad", "Usar no navegador"],
+    it: ["Conduci lo studio in tempo. Gratis e senza pubblicità.", "Scarica per Android", "Scarica per iPhone e iPad", "Usa nel browser"],
+    fr: ["Dirige l'étude à l'heure. Gratuit et sans publicité.", "Télécharger pour Android", "Télécharger pour iPhone et iPad", "Utiliser dans le navigateur"],
+    de: ["Leite das Studium pünktlich. Kostenlos und ohne Werbung.", "Für Android laden", "Für iPhone und iPad laden", "Im Browser nutzen"]
+  }[lang];
+  if (T) {
+    document.documentElement.lang = lang;
+    document.getElementById("lead").textContent = T[0];
+    document.getElementById("play").textContent = T[1];
+    document.getElementById("ios").textContent = T[2];
+    document.getElementById("web").textContent = T[3];
+  }
+
+  document.getElementById("play").href = PLAY;
+  document.getElementById("ios").href = IOS;
+
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  if (isAndroid) { document.getElementById("ios").classList.add("hidden"); location.replace(PLAY); }
+  else if (isIOS) { document.getElementById("play").classList.add("hidden"); location.replace(IOS); }
+})();
+</script>
+</body>
+</html>

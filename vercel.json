@@ -5,6 +5,10 @@
   "outputDirectory": "frontend/build",
   "rewrites": [
     {
+      "source": "/app",
+      "destination": "/app.html"
+    },
+    {
       "source": "/privacidad",
       "destination": "/privacidad.html"
     },

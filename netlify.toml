@@ -9,6 +9,12 @@
   # pdfjs-dist trae dependencias opcionales solo para Node (canvas); no hacen falta en la web
   YARN_FLAGS = "--ignore-optional"
 
+# Enlace para compartir la app
+[[redirects]]
+  from = "/app"
+  to = "/app.html"
+  status = 200
+
 # Aplicación de una sola página: cualquier ruta carga index.html
 [[redirects]]
   from = "/*"
