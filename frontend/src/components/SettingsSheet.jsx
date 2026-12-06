@@ -219,7 +219,7 @@ export function SettingsSheet({
               <Sparkles className="w-4 h-4" /> {t("whatsNewLink")}
             </button>
           )}
-          {!inline && (
+          {(
             <a href={CRONALIA_URL} target="_blank" rel="noopener"
               className={`mt-3 flex items-center gap-3 rounded-xl px-3 py-2.5 ${c.chip}`}
               data-testid="settings-cronalia-promo">
