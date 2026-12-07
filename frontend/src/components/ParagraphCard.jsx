@@ -224,9 +224,13 @@ export function ParagraphCard({
           <span className="flex flex-wrap gap-1 mt-0.5">
             {!isCurrentParagraph && !isCompletedParagraph && <ReservedChip names={reservedNames} darkMode={darkMode} testid={`reserved-chip-${paragraph.number}`} />}
             {hasScriptureContent && (
-              <span className={`${chip} ${darkMode ? 'bg-blue-900/70 text-blue-200' : 'bg-blue-100 text-blue-700'}`} data-testid={`scripture-badge-${paragraph.number}`}>
-                <BookOpen className="w-3 h-3 shrink-0" />
-                {scriptureRefs.length ? scriptureRefs.join(' · ') : t('scripture')}
+              // Las citas largas («mira la nota de estudio…») pasan a la línea siguiente en vez de salirse:
+              // cerrado se ven 2 líneas como mucho; al abrir el párrafo, el texto entero.
+              <span className={`inline-flex items-start gap-1 max-w-full min-w-0 px-2 py-0.5 rounded-lg text-[11px] font-semibold leading-snug ${darkMode ? 'bg-blue-900/70 text-blue-200' : 'bg-blue-100 text-blue-700'}`} data-testid={`scripture-badge-${paragraph.number}`}>
+                <BookOpen className="w-3 h-3 shrink-0 mt-[2px]" />
+                <span className={`min-w-0 break-words ${isExpanded ? '' : 'line-clamp-2'}`}>
+                  {scriptureRefs.length ? scriptureRefs.join(' · ') : t('scripture')}
+                </span>
               </span>
             )}
             {hasImageContent && (
