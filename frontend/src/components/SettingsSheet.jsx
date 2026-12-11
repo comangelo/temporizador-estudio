@@ -12,13 +12,11 @@ import { t, LANGUAGES, currentLanguage, setLanguage, currentPtVariant, setPtVari
 import { manualUrl } from "@/utils/manual";
 import { toast as sonner } from "sonner";
 
-// Otra app de safeSingleMark: el referrer permite ver en Play Console las descargas que llegan desde aquí.
-const CRONALIA_URL = "https://play.google.com/store/apps/details?id=com.safesinglemark.cronalia&referrer=utm_source%3Datalaya%26utm_medium%3Dsettings";
+// Las tarjetas de Cronalia y del App Store pasan por /go/*.html para contar los clics en las estadísticas de Vercel.
 
 // Cronalia solo existe para Android: la tarjeta no se muestra en iPhone ni en el ordenador.
 const IS_ANDROID = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
 // Versión para iPhone y iPad (la misma app, publicada en el App Store por Kalebtec Studio con autorización): solo se muestra en iPhone y iPad.
-const IOS_APP_URL = "https://apps.apple.com/es/app/temporizador-estudio-semanal/id6843037322";
 const IS_IOS = typeof navigator !== "undefined" &&
   (/iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (/Macintosh/i.test(navigator.userAgent || "") && navigator.maxTouchPoints > 1));
 
@@ -242,7 +240,7 @@ export function SettingsSheet({
             </button>
           )}
           {IS_ANDROID && (
-            <a href={CRONALIA_URL} target="_blank" rel="noopener"
+            <a href="/go/cronalia.html" target="_blank" rel="noopener"
               className={`mt-3 flex items-center gap-3 rounded-xl px-3 py-2.5 ${c.chip}`}
               data-testid="settings-cronalia-promo">
               <img src="/cronalia-icon.png" alt="" className="w-10 h-10 rounded-xl shrink-0" />
@@ -254,7 +252,7 @@ export function SettingsSheet({
             </a>
           )}
           {IS_IOS && (
-            <a href={IOS_APP_URL} target="_blank" rel="noopener"
+            <a href="/go/ios.html" target="_blank" rel="noopener"
               className={`mt-3 flex items-center gap-3 rounded-xl px-3 py-2.5 ${c.chip}`}
               data-testid="settings-ios-app">
               <img src="/icon-192.png" alt="" className="w-10 h-10 rounded-xl shrink-0" />
