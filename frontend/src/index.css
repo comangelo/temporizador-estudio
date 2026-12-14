@@ -539,7 +539,7 @@ html[data-ui="ios"] .pm-ring-clock { font-weight: 200; }
 .pm-ring-btn-label { flex: 1; font-size: 19px; font-weight: 500; }
 .pm-ring-count { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
 .pm-ring-count b { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.pm-ring-count small { font-size: 12px; color: var(--ring-muted); }
+.pm-ring-count small { font-size: 12px; color: var(--ring-muted); white-space: nowrap; }
 .pm-ring-next-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .pm-ring-next-text small { font-size: 12px; letter-spacing: .6px; text-transform: uppercase; opacity: .85; }
 .pm-ring-next-text b { font-size: 26px; font-weight: 500; line-height: 1.15; }
@@ -616,4 +616,113 @@ html[data-ui="ios"] .pm-fill-clock { font-weight: 300; }
   .pm-bar-clock { font-size: min(22cqw, 20vh); }
   .pm-bar-track { height: 22px; margin-top: 10px; }
   .pm-fill-clock { font-size: min(18vw, 24vh); }
+}
+
+/* ---------- Ventanas pequeñas: pantalla dividida, ventana flotante, ordenador bajo ----------
+   Cuando falta sitio se quita lo menos importante y nunca el reloj del párrafo.
+   La clase pm-fit-* la pone PresentationMode según el tamaño de la ventana. */
+.pm-compact { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; max-width: 520px; }
+.pm-compact-head { display: flex; align-items: baseline; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.pm-compact-title { font-size: 15px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; }
+.pm-compact-sub { font-size: 13px; color: var(--ring-muted); }
+.pm-compact-clock { font-size: 64px; font-size: min(19vw, 16vh, 110px); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+html[data-ui="ios"] .pm-compact-clock { font-weight: 200; }
+.pm-compact .pm-ring-of { margin-top: 0; font-size: 14px; }
+.pm-compact .pm-ring-chip { height: 24px; padding: 0 10px; font-size: 11px; gap: 4px; }
+.pm-compact .pm-ring-chip svg { width: 14px; height: 14px; }
+.pm-compact .pm-bar-label { font-size: 11px; }
+.pm-compact-track { width: 100%; max-width: 360px; height: 10px; margin-top: 6px; border-radius: 5px; background: var(--ring-track); overflow: hidden; }
+.pm-compact-track > div { height: 100%; border-radius: 5px; background: var(--ring); transition: width 1s linear, background-color .5s; }
+/* Resumen de horas arriba (solo en «mini») */
+.pm-top-summary { flex: 1; min-width: 0; text-align: center; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.pm-top-summary b { color: rgb(var(--brand-600)); }
+html[data-mode="dark"] .pm-top-summary b { color: rgb(var(--brand-400)); }
+.pm-top-summary span { color: var(--ring-muted); }
+.pm-fit-mini .pm-top-spacer { display: none; }
+.pm-fit-mini .pm-times, .pm-fit-mini .pm-ring-bar { display: none; }
+/* Arriba más fino */
+.pm-fit-compact .pm-ring-top, .pm-fit-mini .pm-ring-top, .pm-fit-split .pm-ring-top { min-height: 40px; flex-wrap: nowrap; }
+.pm-fit-compact .pm-ring-top { flex-wrap: wrap; }
+.pm-fit-compact .pm-ring-icon, .pm-fit-mini .pm-ring-icon, .pm-fit-split .pm-ring-icon { width: 40px; height: 40px; }
+.pm-fit-compact .pm-ring-icon svg, .pm-fit-mini .pm-ring-icon svg, .pm-fit-split .pm-ring-icon svg { width: 22px; height: 22px; }
+.pm-fit-compact .pm-times, .pm-fit-split .pm-times { padding: 3px 6px; border-radius: 14px; }
+.pm-fit-compact .pm-time span, .pm-fit-split .pm-time span { font-size: 10px; }
+.pm-fit-compact .pm-time b, .pm-fit-split .pm-time b { font-size: 18px; }
+.pm-fit-split .pm-times { order: 1; flex: 1; flex-basis: auto; margin: 0 6px; }
+.pm-fit-split .pm-top-spacer { display: none; }
+.pm-fit-compact .pm-ring-bar, .pm-fit-split .pm-ring-bar { padding-top: 6px; }
+.pm-fit-compact .pm-ring-bar p, .pm-fit-split .pm-ring-bar p { display: none; }
+.pm-fit-compact .pm-ring-body, .pm-fit-mini .pm-ring-body, .pm-fit-split .pm-ring-body { gap: 8px; }
+.pm-fit-compact .pm-ring-center, .pm-fit-mini .pm-ring-center, .pm-fit-split .pm-ring-center { gap: 4px; padding-top: 4px; }
+/* Botones: lado a lado y más bajos (en «split», uno encima de otro a la derecha) */
+.pm-fit-compact .pm-ring-actions, .pm-fit-mini .pm-ring-actions { flex-direction: row; gap: 8px; }
+.pm-fit-split .pm-ring-body.is-landscape .pm-ring-actions { width: 46%; gap: 8px; }
+.pm-fit-compact .pm-ring-comment, .pm-fit-compact .pm-ring-next,
+.pm-fit-mini .pm-ring-comment, .pm-fit-mini .pm-ring-next,
+.pm-fit-split .pm-ring-comment, .pm-fit-split .pm-ring-next {
+  position: relative; flex: 1 1 0; min-width: 0; min-height: 64px; padding: 8px 12px; border-radius: 18px;
+  flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 2px;
+}
+.pm-fit-mini .pm-ring-comment, .pm-fit-mini .pm-ring-next { min-height: 58px; }
+.pm-fit-compact .pm-ring-next, .pm-fit-mini .pm-ring-next, .pm-fit-split .pm-ring-next { flex-direction: column-reverse; }
+.pm-fit-compact .pm-ring-btn-icon, .pm-fit-mini .pm-ring-btn-icon, .pm-fit-split .pm-ring-btn-icon { width: 22px; height: 22px; }
+.pm-fit-compact .pm-ring-btn-label, .pm-fit-mini .pm-ring-btn-label, .pm-fit-split .pm-ring-btn-label { flex: none; font-size: 14px; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-fit-compact .pm-ring-count, .pm-fit-mini .pm-ring-count, .pm-fit-split .pm-ring-count { position: absolute; right: 12px; top: 6px; }
+.pm-fit-compact .pm-ring-count b, .pm-fit-mini .pm-ring-count b, .pm-fit-split .pm-ring-count b { font-size: 24px; }
+.pm-fit-compact .pm-ring-count small, .pm-fit-mini .pm-ring-count small, .pm-fit-split .pm-ring-count small { display: none; }
+.pm-fit-compact .pm-ring-next-text, .pm-fit-mini .pm-ring-next-text, .pm-fit-split .pm-ring-next-text { width: 100%; }
+.pm-fit-compact .pm-ring-next-text small, .pm-fit-mini .pm-ring-next-text small, .pm-fit-split .pm-ring-next-text small { font-size: 10px; }
+.pm-fit-compact .pm-ring-next-text b, .pm-fit-mini .pm-ring-next-text b, .pm-fit-split .pm-ring-next-text b { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-fit-split .pm-compact-clock { font-size: min(14vw, 24vh, 110px); }
+/* «Semáforo» y «Panel» en ventana pequeña: mantienen su identidad (fondo de color / fondo oscuro) */
+html .pm-ring.pm-layout-semaforo { --ring-bg: var(--state); --ring-fg: var(--state-fg); --ring-muted: color-mix(in srgb, var(--state-fg) 80%, transparent);
+  --ring-track: color-mix(in srgb, var(--state-fg) 30%, transparent); --ring: var(--state-fg); --ring-chip: rgba(0,0,0,.18); --ring-chip-fg: var(--state-fg);
+  --ring-next: rgb(37 99 235); --ring-next-fg: #fff; --ring-tonal: rgba(0,0,0,.15); }
+.pm-layout-semaforo .pm-times { background: rgba(0,0,0,.22); box-shadow: none; }
+.pm-layout-semaforo .pm-time b, .pm-layout-semaforo .pm-time.is-start b { color: var(--state-fg); }
+.pm-layout-semaforo .pm-time span { color: color-mix(in srgb, var(--state-fg) 80%, transparent); }
+.pm-layout-semaforo .pm-top-summary b, .pm-layout-semaforo .pm-top-summary span { color: var(--state-fg); }
+html .pm-ring.pm-layout-panel { --ring-chip-fg: var(--state); --theme-bg: #18181b; --theme-card: #27272a; --ring-fg: #f4f4f5; --ring-muted: #a1a1aa; --ring-bg: #18181b;
+  --ring-next: rgb(37 99 235); --ring-next-fg: #fff; --ring-tonal: #3f3f46; }
+.pm-layout-panel .pm-times { box-shadow: none; }
+.pm-layout-panel .pm-time.is-end b { color: #facc15; }
+.pm-layout-panel .pm-time.is-left b { color: #fb923c; }
+.pm-layout-panel .pm-compact-clock { color: var(--state); }
+
+/* iPad con un tercio de pantalla (estrecho y alto): el anillo aprovecha el alto */
+@media (max-width: 560px) and (min-height: 820px) {
+  .pm-ring-dial { width: min(80vw, 34vh, 330px); }
+}
+
+/* Barra de abajo del estudio en ventanas bajas (pantalla dividida, ventana flotante):
+   los botones en una sola fila y más bajos, para que se vea el estudio */
+@media (max-height: 500px) {
+  [data-testid="study-action-bar"] { padding-top: 8px; }
+  .sab-inner { flex-direction: row; align-items: stretch; }
+  .sab-comment { width: auto; flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 12px; }
+  .sab-comment svg { width: 22px; height: 22px; }
+  .sab-label { font-size: 14px !important; }
+  .sab-phase { border: 0; padding: 0; }
+  .sab-phase > span:last-child, .sab-total { display: none; }
+  .sab-row { flex: 1.25 1 0; min-width: 0; }
+  .sab-next { min-height: 48px; padding: 0 12px; }
+  .sab-next svg { width: 22px; height: 22px; }
+  .sab-next [data-testid="bar-next-kicker"] { font-size: 9px; }
+  .sab-main { font-size: 16px !important; }
+  .sab-next > svg { display: none; }
+  .sab-pres { width: 48px; }
+  .sab-pres svg { width: 22px; height: 22px; }
+}
+/* Ventana muy estrecha (flotante): sin la columna «en total» y textos algo menores */
+@media (max-width: 340px) {
+  .sab-total { display: none; }
+  .sab-phase { border: 0; padding: 0; }
+  .sab-label { font-size: 15px !important; }
+  .sab-main { font-size: 20px !important; }
+  .sab-next { padding-left: 14px; padding-right: 14px; }
+}
+/* Fila única y estrecha: en «Comentario» basta la mano y el número */
+@media (max-height: 500px) and (max-width: 380px) {
+  .sab-label { display: none; }
+  .sab-comment { flex: 0 0 auto; gap: 8px; }
 }

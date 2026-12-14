@@ -276,6 +276,24 @@ export default function PresentationMode({
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
+  // Ventanas pequeñas (pantalla dividida, ventana flotante, ventana de ordenador baja):
+  // cuando falta sitio se quita lo menos importante, nunca el reloj del párrafo.
+  //  - "split":   ancha y baja (móvil en horizontal, media pantalla horizontal, ordenador bajo) → dos columnas
+  //  - "mini":    muy pequeña (ventana flotante, un tercio de pantalla) → reloj, párrafo y dos botones
+  //  - "compact": poco alto (media pantalla vertical) → reloj grande con barra y botones lado a lado
+  //  - "normal":  cada diseño como siempre
+  const [win, setWin] = useState(() => (typeof window === "undefined" ? { w: 1024, h: 768 } : { w: window.innerWidth, h: window.innerHeight }));
+  useEffect(() => {
+    const on = () => setWin({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  const fit = win.w > win.h && win.h < 520 && win.w >= 440 ? "split"
+    : win.h < 400 || (win.w < 340 && win.h < 600) ? "mini"
+    : win.h < 640 ? "compact"
+    : "normal";
+  const shortLabels = win.w < 420;
+
   /* ---------------- Piezas comunes ---------------- */
 
   const iconBtn = isSemaforo
@@ -514,7 +532,8 @@ export default function PresentationMode({
   );
 
   /* ---------- Diseños «Anillo», «Barra» y «Nivel» (aspecto de app de Android / iPhone) ---------- */
-  if (layout === "ring" || layout === "bar" || layout === "fill") {
+  if (layout === "ring" || layout === "bar" || layout === "fill" || fit !== "normal") {
+    const small = fit !== "normal";
     const state = colorClass.includes("green") ? "ok" : colorClass.includes("yellow") ? "grace"
       : colorClass.includes("red") ? "over" : colorClass.includes("emerald") ? "done" : "idle";
     // El anillo avanza en verde hasta el tiempo previsto; en la prórroga vuelve a llenarse en amarillo
@@ -526,13 +545,19 @@ export default function PresentationMode({
     const R = 120, C = 2 * Math.PI * R;
     const nextLabel = critical ? t("nextNow") : nextInfo?.kicker;
     return (
-      <div className={`pm-ring pm-layout-${layout} fixed inset-0 z-[9999] flex flex-col`} data-state={state} data-testid="presentation-mode" data-layout={layout}>
+      <div className={`pm-ring pm-layout-${layout} pm-fit-${fit} fixed inset-0 z-[9999] flex flex-col`} data-state={state} data-testid="presentation-mode" data-layout={layout} data-fit={fit}>
         {layout === "fill" && (
           <div className="pm-fill-level" style={{ height: `${ratio * 100}%` }} aria-hidden="true" data-testid="presentation-fill-level" />
         )}
         <div className="pm-ring-top">
           <button className="pm-ring-icon" onClick={onExit} aria-label={t("exit")} data-testid="presentation-exit"><X /></button>
           <div className="pm-top-spacer" />
+          {fit === "mini" && (
+            <div className="pm-top-summary" data-testid="presentation-summary">
+              <b>{t("barLeft")} {formatTime(Math.max(0, remainingTime))}</b>
+              <span> · {t("ends").toLowerCase()} {formatClockTime(shownEndTime)}</span>
+            </div>
+          )}
           <div className="pm-top-actions">
             <button className="pm-ring-icon" onClick={() => setShowLayoutMenu((v) => !v)} aria-label={t("changeLayout")} data-testid="presentation-layout-button"><LayoutTemplate /></button>
             {studyStarted && phase !== PHASES.FINISHED && (
@@ -550,7 +575,7 @@ export default function PresentationMode({
               </div>
             )}
             <div className="pm-time is-now">
-              <span>{t("currentTime")}</span>
+              <span>{shortLabels || small ? t("now") : t("currentTime")}</span>
               <b>{formatClockTime(currentTime)}</b>
             </div>
             <div className="pm-time is-end">
@@ -558,7 +583,7 @@ export default function PresentationMode({
               <b data-testid="presentation-end-time">{formatClockTime(shownEndTime)}</b>
             </div>
             <div className="pm-time is-left">
-              <span>{t("remaining")}</span>
+              <span>{small ? t("barLeft") : t("remaining")}</span>
               <b data-testid="presentation-remaining">{formatTime(Math.max(0, remainingTime))}</b>
             </div>
           </div>
@@ -579,8 +604,35 @@ export default function PresentationMode({
         {studyStarted && studyBar ? (
           <div className="pm-ring-bar"><StudyBar bar={studyBar} variant="ring" size="md" testid="presentation-study-bar" /></div>
         ) : null}
-        <div className={`pm-ring-body ${isLandscape ? "is-landscape" : ""}`}>
+        <div className={`pm-ring-body ${(isLandscape && fit === "normal") || fit === "split" ? "is-landscape" : ""}`}>
           <div className="pm-ring-center">
+            {small ? (() => {
+              // Reloj compacto: el mismo número que el diseño elegido («Barra» cuenta hacia atrás)
+              const est = estimatedTime > 0 ? estimatedTime : 0;
+              const countdown = layout === "bar" && est > 0 && (state === "ok" || state === "grace" || state === "over");
+              const clock = !countdown ? formatTime(phaseElapsedTime)
+                : state === "ok" ? formatTime(Math.max(0, Math.ceil(est - phaseElapsedTime)))
+                : `+${formatTime(Math.floor(Math.max(0, phaseElapsedTime - est)))}`;
+              return (
+                <div className="pm-compact">
+                  <div className="pm-compact-head">
+                    <span className="pm-compact-title" data-testid="presentation-phase-title">{phaseInfo.title}</span>
+                    {phaseInfo.subtitle && <span className="pm-compact-sub">{phaseInfo.subtitle}</span>}
+                  </div>
+                  {fit === "mini" && (
+                    <span className="pm-ring-chip" data-testid="presentation-status">
+                      {state === "ok" || state === "done" ? <CheckCircle2 /> : state === "idle" ? <Play /> : <AlertCircle />}
+                      {indicatorText}
+                    </span>
+                  )}
+                  {countdown && <span className="pm-bar-label">{state === "ok" ? t("barLeft") : t("barExtra")}</span>}
+                  <span className="pm-compact-clock" data-testid="presentation-phase-time">{clock}</span>
+                  {est > 0 && <span className="pm-ring-of">{t("ofTime", { time: formatTime(Math.round(est)) })}</span>}
+                  <div className="pm-compact-track" data-testid="presentation-time-bar"><div style={{ width: `${ratio * 100}%` }} /></div>
+                </div>
+              );
+            })() : (
+            <>
             <div className="pm-phase">
               <span className="pm-phase-title" data-testid="presentation-phase-title">{phaseInfo.title}</span>
               {phaseInfo.subtitle && <span className="pm-phase-sub">{phaseInfo.subtitle}</span>}
@@ -644,8 +696,10 @@ export default function PresentationMode({
                 </div>
               );
             })()}
-            {badgeRow}
-            {reservedBlock}
+            </>
+            )}
+            {!small && badgeRow}
+            {fit !== "mini" && reservedBlock}
             {warningBlock}
           </div>
           <div className="pm-ring-actions">
