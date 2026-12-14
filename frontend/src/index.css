@@ -675,6 +675,13 @@ html .pm-fit-compact .pm-ring-next-text, html .pm-fit-mini .pm-ring-next-text, h
 html .pm-fit-compact .pm-ring-next-text small, html .pm-fit-mini .pm-ring-next-text small, html .pm-fit-split .pm-ring-next-text small { font-size: 10px; }
 html .pm-fit-compact .pm-ring-next-text b, html .pm-fit-mini .pm-ring-next-text b, html .pm-fit-split .pm-ring-next-text b { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html .pm-fit-split .pm-compact-clock { font-size: min(14vw, 24vh, 110px); }
+/* «Anillo» y «Barra» en ventana pequeña conservan su forma */
+.pm-compact-dial { width: min(64vw, 40vh, 260px); margin-top: 2px; }
+html .pm-fit-mini .pm-compact-dial { width: min(56vw, 44vh, 220px); }
+html .pm-fit-split .pm-compact-dial { width: min(30vw, 52vh, 240px); }
+.pm-compact-dial .pm-ring-clock { letter-spacing: -1px; }
+.pm-compact-bar { max-width: 360px; height: 18px; margin-top: 8px; border-radius: 9px; }
+.pm-compact-bar .pm-bar-fill { border-radius: 9px; }
 /* Ventana flotante («mini»): botones de una sola línea y bajos, para dar sitio al reloj */
 html .pm-fit-mini .pm-ring-comment, html .pm-fit-mini .pm-ring-next { min-height: 46px; padding: 0 12px; border-radius: 14px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; }
 html .pm-fit-mini .pm-ring-next { flex-direction: row-reverse; justify-content: space-between; }
