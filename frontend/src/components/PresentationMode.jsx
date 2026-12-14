@@ -625,10 +625,41 @@ export default function PresentationMode({
                       {indicatorText}
                     </span>
                   )}
-                  {countdown && <span className="pm-bar-label">{state === "ok" ? t("barLeft") : t("barExtra")}</span>}
-                  <span className="pm-compact-clock" data-testid="presentation-phase-time">{clock}</span>
-                  {est > 0 && <span className="pm-ring-of">{t("ofTime", { time: formatTime(Math.round(est)) })}</span>}
-                  <div className="pm-compact-track" data-testid="presentation-time-bar"><div style={{ width: `${ratio * 100}%` }} /></div>
+                  {layout === "ring" ? (
+                    // «Anillo» también en ventana pequeña: el reloj dentro de un anillo más pequeño
+                    <div className="pm-ring-dial pm-compact-dial">
+                      <svg viewBox="0 0 280 280" aria-hidden="true">
+                        <circle className="pm-ring-track" cx="140" cy="140" r={R} />
+                        <circle className="pm-ring-progress" cx="140" cy="140" r={R} strokeDasharray={`${C * ratio} ${C}`} transform="rotate(-90 140 140)" />
+                      </svg>
+                      <div className="pm-ring-time">
+                        <span className="pm-ring-clock" data-testid="presentation-phase-time">{clock}</span>
+                        {est > 0 && <span className="pm-ring-of">{t("ofTime", { time: formatTime(Math.round(est)) })}</span>}
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {countdown && <span className="pm-bar-label">{state === "ok" ? t("barLeft") : t("barExtra")}</span>}
+                      <span className="pm-compact-clock" data-testid="presentation-phase-time">{clock}</span>
+                      {est > 0 && <span className="pm-ring-of">{t("ofTime", { time: formatTime(Math.round(est)) })}</span>}
+                      {layout === "bar" ? (() => {
+                        // «Barra»: la barra gruesa con la prórroga rayada al final, como en pantalla grande
+                        const graceOn = est > 0 && (state === "grace" || (state !== "over" && remainingTime > FINAL_STRETCH_SECONDS));
+                        const total = est * (graceOn ? GRACE_RATIO : 1);
+                        const fillRatio = !total ? (studyStarted ? 1 : 0) : state === "over" ? 1 : Math.min(1, phaseElapsedTime / total);
+                        const mark = total ? est / total : 1;
+                        return (
+                          <div className="pm-bar-track pm-compact-bar" data-testid="presentation-time-bar">
+                            {graceOn && <div className="pm-bar-grace" style={{ left: `${mark * 100}%` }} />}
+                            <div className="pm-bar-fill" style={{ width: `${fillRatio * 100}%` }} />
+                            {graceOn && <div className="pm-bar-mark" style={{ left: `${mark * 100}%` }} />}
+                          </div>
+                        );
+                      })() : layout !== "fill" && (
+                        <div className="pm-compact-track" data-testid="presentation-time-bar"><div style={{ width: `${ratio * 100}%` }} /></div>
+                      )}
+                    </>
+                  )}
                 </div>
               );
             })() : (
