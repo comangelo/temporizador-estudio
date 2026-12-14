@@ -328,7 +328,7 @@ export default function PresentationMode({
         </Button>
       </div>
       {showLayoutMenu && (
-        <div className="absolute right-0 top-12 z-30 bg-zinc-900 border border-zinc-700 rounded-2xl p-2 shadow-2xl w-60" data-testid="presentation-layout-menu">
+        <div className="absolute right-0 top-12 z-30 bg-zinc-900 border border-zinc-700 rounded-2xl p-2 shadow-2xl w-60 overflow-y-auto overscroll-contain" style={{ maxHeight: "calc(100dvh - 72px)", touchAction: "pan-y" }} data-testid="presentation-layout-menu">
           <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider px-2 pt-1 pb-2">{t("layout")}</p>
           {LAYOUTS.map((l) => (
             <button key={l.id} onClick={() => { onLayoutChange?.(l.id); setShowLayoutMenu(false); }}
@@ -588,14 +588,14 @@ export default function PresentationMode({
             </div>
           </div>
           {showLayoutMenu && (
-            <div className="absolute right-3 top-16 z-30 bg-zinc-900 border border-zinc-700 rounded-2xl p-2 shadow-2xl w-60" data-testid="presentation-layout-menu">
+            <div className={`absolute right-3 ${small ? "top-11" : "top-16"} z-30 bg-zinc-900 border border-zinc-700 rounded-2xl p-2 shadow-2xl w-60 overflow-y-auto overscroll-contain`} style={{ maxHeight: small ? "calc(100dvh - 52px)" : "calc(100dvh - 80px)", touchAction: "pan-y" }} data-testid="presentation-layout-menu">
               <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider px-2 pt-1 pb-2">{t("layout")}</p>
               {LAYOUTS.map((l) => (
                 <button key={l.id} onClick={() => { onLayoutChange?.(l.id); setShowLayoutMenu(false); }}
                   className={`w-full text-left px-3 py-2.5 rounded-xl mb-1 ${layout === l.id ? "bg-orange-500 text-white" : "text-zinc-200 hover:bg-zinc-800"}`}
                   data-testid={`presentation-layout-${l.id}`}>
                   <span className="block text-sm font-bold">{t(`layout_${l.id}`)}</span>
-                  <span className={`block text-xs ${layout === l.id ? "text-orange-100" : "text-zinc-400"}`}>{t(`layout_${l.id}_desc`)}</span>
+                  {fit !== "mini" && <span className={`block text-xs ${layout === l.id ? "text-orange-100" : "text-zinc-400"}`}>{t(`layout_${l.id}_desc`)}</span>}
                 </button>
               ))}
             </div>
