@@ -531,7 +531,8 @@ html[data-ui="ios"] .pm-ring-clock { font-weight: 200; }
 .pm-ring-body.is-landscape .pm-ring-actions { width: 42%; }
 .pm-ring-comment, .pm-ring-next { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; transition: transform .1s; }
 .pm-ring-comment:active, .pm-ring-next:active { transform: scale(.97); }
-.pm-ring-comment { min-height: 76px; padding: 0 20px; border-radius: 24px; background: rgb(var(--brand-600)); color: #fff; box-shadow: 0 4px 14px rgb(var(--brand-600) / .35); }
+/* Comentario: siempre naranja, como en «Semáforo», «Panel» y la pantalla del estudio */
+.pm-ring-comment { min-height: 76px; padding: 0 20px; border-radius: 24px; background: #ea580c; color: #fff; box-shadow: 0 4px 14px rgb(234 88 12 / .35); }
 .pm-ring-comment .pm-ring-btn-label { font-weight: 600; }
 .pm-ring-comment .pm-ring-count small { color: rgba(255,255,255,.85); }
 .pm-ring-next { min-height: 92px; padding: 0 24px; border-radius: 28px; background: var(--ring-next); color: var(--ring-next-fg); }
@@ -638,42 +639,54 @@ html[data-ui="ios"] .pm-compact-clock { font-weight: 200; }
 .pm-top-summary b { color: rgb(var(--brand-600)); }
 html[data-mode="dark"] .pm-top-summary b { color: rgb(var(--brand-400)); }
 .pm-top-summary span { color: var(--ring-muted); }
-.pm-fit-mini .pm-top-spacer { display: none; }
-.pm-fit-mini .pm-times, .pm-fit-mini .pm-ring-bar { display: none; }
+html .pm-fit-mini .pm-top-spacer { display: none; }
+html .pm-fit-mini .pm-times, html .pm-fit-mini .pm-ring-bar { display: none; }
 /* Arriba más fino */
-.pm-fit-compact .pm-ring-top, .pm-fit-mini .pm-ring-top, .pm-fit-split .pm-ring-top { min-height: 40px; flex-wrap: nowrap; }
-.pm-fit-compact .pm-ring-top { flex-wrap: wrap; }
-.pm-fit-compact .pm-ring-icon, .pm-fit-mini .pm-ring-icon, .pm-fit-split .pm-ring-icon { width: 40px; height: 40px; }
-.pm-fit-compact .pm-ring-icon svg, .pm-fit-mini .pm-ring-icon svg, .pm-fit-split .pm-ring-icon svg { width: 22px; height: 22px; }
-.pm-fit-compact .pm-times, .pm-fit-split .pm-times { padding: 3px 6px; border-radius: 14px; }
-.pm-fit-compact .pm-time span, .pm-fit-split .pm-time span { font-size: 10px; }
-.pm-fit-compact .pm-time b, .pm-fit-split .pm-time b { font-size: 18px; }
-.pm-fit-split .pm-times { order: 1; flex: 1; flex-basis: auto; margin: 0 6px; }
-.pm-fit-split .pm-top-spacer { display: none; }
-.pm-fit-compact .pm-ring-bar, .pm-fit-split .pm-ring-bar { padding-top: 6px; }
-.pm-fit-compact .pm-ring-bar p, .pm-fit-split .pm-ring-bar p { display: none; }
-.pm-fit-compact .pm-ring-body, .pm-fit-mini .pm-ring-body, .pm-fit-split .pm-ring-body { gap: 8px; }
-.pm-fit-compact .pm-ring-center, .pm-fit-mini .pm-ring-center, .pm-fit-split .pm-ring-center { gap: 4px; padding-top: 4px; }
+html .pm-fit-compact .pm-ring-top, html .pm-fit-mini .pm-ring-top, html .pm-fit-split .pm-ring-top { min-height: 40px; flex-wrap: nowrap; }
+html .pm-fit-compact .pm-ring-top { flex-wrap: wrap; }
+html .pm-fit-compact .pm-ring-icon, html .pm-fit-mini .pm-ring-icon, html .pm-fit-split .pm-ring-icon { width: 40px; height: 40px; }
+html .pm-fit-compact .pm-ring-icon svg, html .pm-fit-mini .pm-ring-icon svg, html .pm-fit-split .pm-ring-icon svg { width: 22px; height: 22px; }
+html .pm-fit-compact .pm-times, html .pm-fit-split .pm-times { padding: 3px 6px; border-radius: 14px; }
+html .pm-fit-compact .pm-time span, html .pm-fit-split .pm-time span { font-size: 10px; }
+html .pm-fit-compact .pm-time b, html .pm-fit-split .pm-time b { font-size: 18px; }
+html .pm-fit-split .pm-times { order: 1; flex: 1; flex-basis: auto; margin: 0 6px; }
+html .pm-fit-split .pm-top-spacer { display: none; }
+html .pm-fit-compact .pm-ring-bar, html .pm-fit-split .pm-ring-bar { padding-top: 6px; }
+html .pm-fit-compact .pm-ring-bar p, html .pm-fit-split .pm-ring-bar p { display: none; }
+html .pm-fit-compact .pm-ring-body, html .pm-fit-mini .pm-ring-body, html .pm-fit-split .pm-ring-body { gap: 8px; }
+html .pm-fit-compact .pm-ring-center, html .pm-fit-mini .pm-ring-center, html .pm-fit-split .pm-ring-center { gap: 4px; padding-top: 4px; }
 /* Botones: lado a lado y más bajos (en «split», uno encima de otro a la derecha) */
-.pm-fit-compact .pm-ring-actions, .pm-fit-mini .pm-ring-actions { flex-direction: row; gap: 8px; }
-.pm-fit-split .pm-ring-body.is-landscape .pm-ring-actions { width: 46%; gap: 8px; }
-.pm-fit-compact .pm-ring-comment, .pm-fit-compact .pm-ring-next,
-.pm-fit-mini .pm-ring-comment, .pm-fit-mini .pm-ring-next,
-.pm-fit-split .pm-ring-comment, .pm-fit-split .pm-ring-next {
+html .pm-fit-compact .pm-ring-actions, html .pm-fit-mini .pm-ring-actions { flex-direction: row; gap: 8px; }
+html .pm-fit-split .pm-ring-body.is-landscape .pm-ring-actions { width: 46%; gap: 8px; }
+html .pm-fit-compact .pm-ring-comment, html .pm-fit-compact .pm-ring-next,
+html .pm-fit-mini .pm-ring-comment, html .pm-fit-mini .pm-ring-next,
+html .pm-fit-split .pm-ring-comment, html .pm-fit-split .pm-ring-next {
   position: relative; flex: 1 1 0; min-width: 0; min-height: 64px; padding: 8px 12px; border-radius: 18px;
   flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 2px;
 }
-.pm-fit-mini .pm-ring-comment, .pm-fit-mini .pm-ring-next { min-height: 58px; }
-.pm-fit-compact .pm-ring-next, .pm-fit-mini .pm-ring-next, .pm-fit-split .pm-ring-next { flex-direction: column-reverse; }
-.pm-fit-compact .pm-ring-btn-icon, .pm-fit-mini .pm-ring-btn-icon, .pm-fit-split .pm-ring-btn-icon { width: 22px; height: 22px; }
-.pm-fit-compact .pm-ring-btn-label, .pm-fit-mini .pm-ring-btn-label, .pm-fit-split .pm-ring-btn-label { flex: none; font-size: 14px; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pm-fit-compact .pm-ring-count, .pm-fit-mini .pm-ring-count, .pm-fit-split .pm-ring-count { position: absolute; right: 12px; top: 6px; }
-.pm-fit-compact .pm-ring-count b, .pm-fit-mini .pm-ring-count b, .pm-fit-split .pm-ring-count b { font-size: 24px; }
-.pm-fit-compact .pm-ring-count small, .pm-fit-mini .pm-ring-count small, .pm-fit-split .pm-ring-count small { display: none; }
-.pm-fit-compact .pm-ring-next-text, .pm-fit-mini .pm-ring-next-text, .pm-fit-split .pm-ring-next-text { width: 100%; }
-.pm-fit-compact .pm-ring-next-text small, .pm-fit-mini .pm-ring-next-text small, .pm-fit-split .pm-ring-next-text small { font-size: 10px; }
-.pm-fit-compact .pm-ring-next-text b, .pm-fit-mini .pm-ring-next-text b, .pm-fit-split .pm-ring-next-text b { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pm-fit-split .pm-compact-clock { font-size: min(14vw, 24vh, 110px); }
+html .pm-fit-mini .pm-ring-comment, html .pm-fit-mini .pm-ring-next { min-height: 58px; }
+html .pm-fit-compact .pm-ring-next, html .pm-fit-mini .pm-ring-next, html .pm-fit-split .pm-ring-next { flex-direction: column-reverse; }
+html .pm-fit-compact .pm-ring-btn-icon, html .pm-fit-mini .pm-ring-btn-icon, html .pm-fit-split .pm-ring-btn-icon { width: 22px; height: 22px; }
+html .pm-fit-compact .pm-ring-btn-label, html .pm-fit-mini .pm-ring-btn-label, html .pm-fit-split .pm-ring-btn-label { flex: none; font-size: 14px; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .pm-fit-compact .pm-ring-count, html .pm-fit-mini .pm-ring-count, html .pm-fit-split .pm-ring-count { position: absolute; right: 12px; top: 6px; }
+html .pm-fit-compact .pm-ring-count b, html .pm-fit-mini .pm-ring-count b, html .pm-fit-split .pm-ring-count b { font-size: 24px; }
+html .pm-fit-compact .pm-ring-count small, html .pm-fit-mini .pm-ring-count small, html .pm-fit-split .pm-ring-count small { display: none; }
+html .pm-fit-compact .pm-ring-next-text, html .pm-fit-mini .pm-ring-next-text, html .pm-fit-split .pm-ring-next-text { width: 100%; }
+html .pm-fit-compact .pm-ring-next-text small, html .pm-fit-mini .pm-ring-next-text small, html .pm-fit-split .pm-ring-next-text small { font-size: 10px; }
+html .pm-fit-compact .pm-ring-next-text b, html .pm-fit-mini .pm-ring-next-text b, html .pm-fit-split .pm-ring-next-text b { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html .pm-fit-split .pm-compact-clock { font-size: min(14vw, 24vh, 110px); }
+/* Ventana flotante («mini»): botones de una sola línea y bajos, para dar sitio al reloj */
+html .pm-fit-mini .pm-ring-comment, html .pm-fit-mini .pm-ring-next { min-height: 46px; padding: 0 12px; border-radius: 14px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; }
+html .pm-fit-mini .pm-ring-next { flex-direction: row-reverse; justify-content: space-between; }
+html .pm-fit-mini .pm-ring-btn-icon { width: 20px; height: 20px; }
+html .pm-fit-mini .pm-ring-btn-label { flex: 1; min-width: 0; font-size: 14px; }
+html .pm-fit-mini .pm-ring-count { position: static; }
+html .pm-fit-mini .pm-ring-count b { font-size: 20px; }
+html .pm-fit-mini .pm-ring-next-text small { display: none; }
+html .pm-fit-mini .pm-ring-next-text b { font-size: 15px; }
+html .pm-fit-mini .pm-ring-actions { gap: 6px; }
+html .pm-fit-mini .pm-compact-clock { font-size: min(22vw, 24vh, 110px); }
+@media (max-width: 340px) { html .pm-fit-mini .pm-ring-comment .pm-ring-btn-label { display: none; } html .pm-fit-mini .pm-ring-comment { flex: 0 0 auto; width: auto; } }
 /* «Semáforo» y «Panel» en ventana pequeña: mantienen su identidad (fondo de color / fondo oscuro) */
 html .pm-ring.pm-layout-semaforo { --ring-bg: var(--state); --ring-fg: var(--state-fg); --ring-muted: color-mix(in srgb, var(--state-fg) 80%, transparent);
   --ring-track: color-mix(in srgb, var(--state-fg) 30%, transparent); --ring: var(--state-fg); --ring-chip: rgba(0,0,0,.18); --ring-chip-fg: var(--state-fg);
