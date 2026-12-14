@@ -34,34 +34,34 @@ export function StudyActionBar({
       style={aboveTabBar ? { bottom: "calc(var(--app-tabbar-h) + env(safe-area-inset-bottom))", paddingBottom: "0.75rem" } : undefined}
       data-testid="study-action-bar"
     >
-      <div className="max-w-xl mx-auto flex flex-col gap-2">
+      <div className="sab-inner max-w-xl mx-auto flex flex-col gap-2">
         {canComment && (
           <button
             onClick={onAddComment}
-            className="w-full rounded-2xl min-h-[56px] px-5 flex items-center justify-between gap-3 bg-orange-500 hover:bg-orange-400 text-white shadow-lg active:scale-95 transition-transform"
+            className="sab-comment w-full rounded-2xl min-h-[56px] px-5 flex items-center justify-between gap-3 bg-orange-500 hover:bg-orange-400 text-white shadow-lg active:scale-95 transition-transform"
             aria-label={t("markComment")}
             data-testid="bar-add-comment"
           >
-            <span className="flex items-center gap-3">
+            <span className="flex items-center gap-3 min-w-0">
               <Hand className="w-7 h-7 shrink-0" strokeWidth={2.2} />
-              <span className="text-lg font-black uppercase tracking-wide">{t("comment")}</span>
+              <span className="sab-label text-lg font-black uppercase tracking-wide truncate">{t("comment")}</span>
             </span>
             <span className="flex items-stretch gap-3 text-right leading-none">
-              <span className="pr-3 border-r border-white/40">
+              <span className="sab-phase pr-3 border-r border-white/40">
                 <span className="block text-2xl font-black tabular-nums" data-testid="bar-phase-comment-count">{phaseComments}</span>
                 <span className="block text-[10px] font-semibold opacity-85">{phaseLabel}</span>
               </span>
-              <span>
+              <span className="sab-total">
                 <span className="block text-2xl font-black tabular-nums">{totalComments}</span>
                 <span className="block text-[10px] font-semibold opacity-85">{t("inTotal")}</span>
               </span>
             </span>
           </button>
         )}
-        <div className="flex gap-2">
+        <div className="sab-row flex gap-2">
           <button
             onClick={onNext}
-            className={`flex-1 min-w-0 rounded-2xl min-h-[64px] px-5 flex items-center justify-between gap-3 ${urgent ? "bg-red-600 hover:bg-red-500" : "bg-blue-600 hover:bg-blue-500"} ${critical ? "next-urgent" : ""} text-white shadow-lg active:scale-95 transition-[transform,background-color] duration-500 text-left`}
+            className={`sab-next flex-1 min-w-0 rounded-2xl min-h-[64px] px-5 flex items-center justify-between gap-3 ${urgent ? "bg-red-600 hover:bg-red-500" : "bg-blue-600 hover:bg-blue-500"} ${critical ? "next-urgent" : ""} text-white shadow-lg active:scale-95 transition-[transform,background-color] duration-500 text-left`}
             data-testid="bar-next"
             data-urgency={urgent ? urgency : "none"}
           >
@@ -71,7 +71,7 @@ export function StudyActionBar({
                 {kicker && (
                   <span className={`block text-[11px] font-bold uppercase tracking-[0.2em] ${urgent ? "text-red-100" : "text-blue-100"}`} data-testid="bar-next-kicker">{kicker}</span>
                 )}
-                <span className={`block ${nextStep.main.length > 14 ? "text-xl" : "text-2xl"} font-black uppercase leading-tight`} data-testid="bar-next-label">
+                <span className={`sab-main block truncate ${nextStep.main.length > 14 ? "text-xl" : "text-2xl"} font-black uppercase leading-tight`} data-testid="bar-next-label">
                   {nextStep.main}
                 </span>
               </span>
@@ -81,7 +81,7 @@ export function StudyActionBar({
           {onPresentation && (
             <button
               onClick={onPresentation}
-              className={`shrink-0 w-16 rounded-2xl flex items-center justify-center shadow-lg active:scale-95 transition-transform ${
+              className={`sab-pres shrink-0 w-16 rounded-2xl flex items-center justify-center shadow-lg active:scale-95 transition-transform ${
                 darkMode ? "bg-zinc-700 text-white" : "bg-zinc-900 text-white"
               }`}
               aria-label={t("presentationMode")}
