@@ -110,9 +110,9 @@ export function JwWeeklyCard({
       className={`border shadow-sm ${darkMode ? "bg-zinc-800 border-zinc-600" : "bg-gradient-to-br from-sky-50 to-white border-sky-200"}`}
       data-testid="jw-weekly-card"
     >
-      <CardContent className="p-5 space-y-4">
+      <CardContent className="jw-card p-5 space-y-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
+          <div className="jw-card-icon w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0">
             <CalendarDays className="w-5 h-5" />
           </div>
           <div className="min-w-0">
@@ -148,11 +148,11 @@ export function JwWeeklyCard({
             <Button
               onClick={openSaved}
               disabled={isLoading}
-              className="w-full h-auto py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold justify-start"
+              className="w-full min-w-0 h-auto py-3 rounded-xl whitespace-normal bg-emerald-600 hover:bg-emerald-700 text-white font-semibold justify-start"
               data-testid="jw-open-saved"
             >
               {isLoading ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <BookCheck className="w-5 h-5 mr-2 shrink-0" />}
-              <span className="text-left leading-tight">
+              <span className="text-left leading-tight min-w-0 break-words">
                 {isThisWeek ? t("jwOpenThisWeek") : t("jwOpenThatWeek")}
                 <span className="block text-xs font-normal opacity-90">{t("jwSavedInApp")} · {issueTitle(saved.fileName, saved.weeks)}</span>
               </span>
@@ -165,11 +165,11 @@ export function JwWeeklyCard({
           <Button
             onClick={() => onOpenFile(folderState.file, weekMonday)}
             disabled={isLoading}
-            className="w-full h-auto py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold justify-start"
+            className="w-full min-w-0 h-auto py-3 rounded-xl whitespace-normal bg-emerald-600 hover:bg-emerald-700 text-white font-semibold justify-start"
             data-testid="jw-open-folder"
           >
             {isLoading ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <FolderOpen className="w-5 h-5 mr-2 shrink-0" />}
-            <span className="text-left leading-tight">
+            <span className="text-left leading-tight min-w-0 break-words">
               {isThisWeek ? t("jwOpenThisWeek") : t("jwOpenThatWeek")}
               <span className="block text-xs font-normal opacity-90">{t("jwFoundInFolder", { folder: folder?.name })} · {folderState.file?.name}</span>
             </span>
@@ -195,13 +195,13 @@ export function JwWeeklyCard({
               <Button
                 asChild={state.status === "ok"}
                 disabled={state.status !== "ok"}
-                className="w-full h-auto py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold justify-start"
+                className="w-full min-w-0 h-auto py-3 rounded-xl whitespace-normal bg-sky-600 hover:bg-sky-700 text-white font-semibold justify-start"
                 data-testid="jw-download"
               >
                 {state.status === "ok" ? (
                   <a href={state.info.url} target="_blank" rel="noopener noreferrer" onClick={() => setDownloaded(true)}>
                     <Download className="w-5 h-5 mr-2 shrink-0" />
-                    <span className="text-left leading-tight">
+                    <span className="text-left leading-tight min-w-0 break-words">
                       {t("jwStep1")}
                       <span className="block text-xs font-normal opacity-90">
                         {t("jwOfficialPdf")} · {(state.info.size / 1048576).toLocaleString(currentLocale(), { maximumFractionDigits: 1 })} MB
@@ -224,7 +224,7 @@ export function JwWeeklyCard({
               onClick={onChoosePdf}
               disabled={isLoading}
               variant={downloaded ? "default" : "outline"}
-              className={`w-full h-auto rounded-xl font-semibold justify-start border-2 ${
+              className={`w-full min-w-0 h-auto rounded-xl font-semibold justify-start border-2 whitespace-normal ${
                 downloaded
                   ? "py-4 bg-emerald-600 hover:bg-emerald-700 border-emerald-600 text-white shadow-lg ring-4 ring-emerald-300/60"
                   : `py-3 ${darkMode ? "border-sky-500 text-sky-200" : "border-sky-300 text-sky-800"}`
@@ -233,7 +233,7 @@ export function JwWeeklyCard({
               data-ready={downloaded ? "1" : undefined}
             >
               {isLoading ? <Loader2 className="w-5 h-5 mr-2 animate-spin" /> : <FileUp className={`${downloaded ? "w-6 h-6" : "w-5 h-5"} mr-2`} />}
-              <span className="text-left leading-tight">
+              <span className="text-left leading-tight min-w-0 break-words">
                 {t("jwStep2")}
                 <span className={`block font-normal ${downloaded ? "text-sm font-semibold mt-0.5" : "text-xs opacity-80"}`}>
                   {downloaded ? t("jwStep2Ready") : t("jwStep2Hint")}
@@ -249,7 +249,7 @@ export function JwWeeklyCard({
             <FolderOpen className="w-4 h-4 text-sky-600 shrink-0" />
             {folder ? (
               <>
-                <span className="flex-1 min-w-0">
+                <span className="flex-1 min-w-[7rem]">
                   {t("jwFolderLabel")} <b>{folder.name}</b>
                   {folderState.status === "searching" && ` · ${t("jwFolderSearching")}`}
                   {folderState.status === "not-found" && ` · ${t("jwFolderNotFound", { title: state.info?.title?.toLowerCase() || issue })}`}
@@ -264,7 +264,7 @@ export function JwWeeklyCard({
               </>
             ) : (
               <>
-                <span className="flex-1 min-w-0">{t("jwFolderAsk")}</span>
+                <span className="flex-1 min-w-[7rem]">{t("jwFolderAsk")}</span>
                 <button type="button" className="font-semibold text-sky-700 underline" onClick={pickFolder} data-testid="jw-folder-choose">{t("jwFolderChoose")}</button>
               </>
             )}
@@ -277,7 +277,7 @@ export function JwWeeklyCard({
             <button
               type="button"
               onClick={() => setShowLibrary((v) => !v)}
-              className={`w-full flex items-center gap-2 text-xs font-semibold ${muted}`}
+              className={`w-full flex items-center gap-2 text-xs font-semibold text-left ${muted}`}
               data-testid="jw-library-toggle"
             >
               <Library className="w-4 h-4" /> {t("jwLibrary", { n: issues.length })}
@@ -287,7 +287,7 @@ export function JwWeeklyCard({
               <ul className="mt-2 space-y-1.5">
                 {issues.map((r) => (
                   <li key={r.key} className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs ${darkMode ? "bg-zinc-700/50 text-zinc-200" : "bg-white border border-slate-100 text-slate-700"}`}>
-                    <span className="flex-1 min-w-0">
+                    <span className="flex-1 min-w-[7rem]">
                       <b>{issueTitle(r.fileName, r.weeks)}</b> · {t("jwArticles", { n: r.weeks.length })}
                       <span className={`block ${muted}`}>{r.weeks.map((w) => w.label.toLowerCase()).join(" · ")}</span>
                     </span>
