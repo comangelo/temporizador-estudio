@@ -174,6 +174,8 @@ export function ParagraphCard({
   // Lista compacta: una línea por párrafo; al tocarla se despliegan los detalles.
   // El párrafo actual se abre solo; los terminados quedan atenuados.
   const [expanded, setExpanded] = useState(false);
+  // «Ver todos los textos» abre todas las tarjetas (y «Ocultar textos» las cierra)
+  useEffect(() => { setExpanded(showContentGlobal); }, [showContentGlobal]);
   const isExpanded = expanded || isCurrentParagraph;
   const title = isGrouped ? t('paragraphsN', { n: allParagraphs.map(p => p.number).join(', ') }) : t('paragraphN', { n: paragraph.number });
   const muted = darkMode ? 'text-zinc-400' : 'text-slate-500';
