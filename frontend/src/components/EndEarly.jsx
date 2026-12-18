@@ -16,29 +16,43 @@ import { t } from "@/i18n";
 const pad = (n) => String(n).padStart(2, "0");
 const hhmm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 
-function TimeInput({ value, onChange, onSave, onCancel, testid }) {
+const TONES = {
+  dark: {
+    field: "bg-zinc-800 border-yellow-500/60 text-yellow-300 focus:border-yellow-400", colon: "text-yellow-400",
+    chip: "bg-zinc-800 hover:bg-zinc-700 text-zinc-200", close: "bg-zinc-700 hover:bg-zinc-600", save: "bg-emerald-600 hover:bg-emerald-500 text-white",
+    hint: "text-zinc-400", state: "text-cyan-300", undo: "bg-zinc-800 hover:bg-zinc-700 text-cyan-300", meeting: "bg-cyan-700 hover:bg-cyan-600 text-white", icon: "text-yellow-400",
+  },
+  glass: {
+    field: "bg-white/15 border-white/60 text-white placeholder:text-white/60 focus:border-white", colon: "text-white",
+    chip: "bg-white/20 hover:bg-white/30 text-white", close: "bg-white/15 hover:bg-white/25 text-white", save: "bg-white hover:bg-white/90 text-zinc-900",
+    hint: "text-white/85", state: "text-white", undo: "bg-white/20 hover:bg-white/30 text-white", meeting: "bg-white hover:bg-white/90 text-zinc-900", icon: "text-white",
+  },
+};
+
+function TimeInput({ value, onChange, onSave, onCancel, testid, tone }) {
   const [h, m] = value;
-  const field = "w-11 h-10 text-center bg-zinc-800 border-2 border-yellow-500/60 rounded-lg text-yellow-300 text-xl font-black focus:outline-none focus:border-yellow-400";
+  const field = `w-11 h-10 text-center border-2 rounded-lg text-xl font-black focus:outline-none ${tone.field}`;
   return (
     <div className="flex items-center justify-center gap-2 flex-wrap" data-testid={testid}>
       <div className="flex items-center gap-1">
         <input type="text" inputMode="numeric" value={h} autoFocus maxLength={2} placeholder="HH" className={field}
           onChange={(e) => onChange([e.target.value.replace(/\D/g, "").slice(0, 2), m])} data-testid={`${testid}-hours`} />
-        <span className="text-yellow-400 text-xl font-black">:</span>
+        <span className={`${tone.colon} text-xl font-black`}>:</span>
         <input type="text" inputMode="numeric" value={m} maxLength={2} placeholder="MM" className={field}
           onChange={(e) => onChange([h, e.target.value.replace(/\D/g, "").slice(0, 2)])} data-testid={`${testid}-minutes`} />
       </div>
-      <button onClick={onSave} className="inline-flex items-center gap-1.5 rounded-xl px-3.5 h-9 bg-emerald-600 hover:bg-emerald-500 text-sm font-bold" data-testid={`${testid}-save`}>
+      <button onClick={onSave} className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 h-9 text-sm font-bold ${tone.save}`} data-testid={`${testid}-save`}>
         <Check className="w-4 h-4" /> {t("save")}
       </button>
-      <button onClick={onCancel} className="inline-flex items-center justify-center rounded-xl w-9 h-9 bg-zinc-700 hover:bg-zinc-600" aria-label={t("cancel")}>
+      <button onClick={onCancel} className={`inline-flex items-center justify-center rounded-xl w-9 h-9 ${tone.close}`} aria-label={t("cancel")}>
         <X className="w-4 h-4" />
       </button>
     </div>
   );
 }
 
-export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange, meetingStart, onMeetingStartChange }) {
+export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange, meetingStart, onMeetingStartChange, tone: toneName = "dark" }) {
+  const tone = TONES[toneName] || TONES.dark;
   // "" | "menu" | "custom" | "meeting"
   const [open, setOpen] = useState("");
   const [val, setVal] = useState(["", ""]);
@@ -55,10 +69,10 @@ export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange
     const diff = Math.round((autoEnd.getTime() - manualEndTime.getTime()) / 60000);
     return (
       <div className="flex flex-wrap items-center justify-center gap-2" data-testid="end-early">
-        <span className="text-sm font-semibold text-cyan-300" data-testid="end-early-state">
+        <span className={`text-sm font-semibold ${tone.state}`} data-testid="end-early-state">
           {diff > 0 ? t("endsEarlyBy", { n: diff }) : t("manualEnd")} · {hhmm(manualEndTime)}
         </span>
-        <button onClick={() => onManualEndTimeChange(null)} className={`${chip} bg-zinc-800 hover:bg-zinc-700 text-cyan-300`} data-testid="end-early-undo">
+        <button onClick={() => onManualEndTimeChange(null)} className={`${chip} ${tone.undo}`} data-testid="end-early-undo">
           <RotateCcw className="w-4 h-4" /> {t("autoTime")}
         </button>
       </div>
@@ -66,14 +80,14 @@ export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange
   }
 
   if (open === "custom") {
-    return <TimeInput testid="end-early-custom" value={val} onChange={setVal} onCancel={() => setOpen("")}
+    return <TimeInput tone={tone} testid="end-early-custom" value={val} onChange={setVal} onCancel={() => setOpen("")}
       onSave={() => { const p = parse(val); if (!p) return; const d = new Date(); d.setHours(p[0], p[1], 0, 0); onManualEndTimeChange(d); setOpen(""); }} />;
   }
   if (open === "meeting") {
     return (
       <div className="space-y-1.5">
-        <p className="text-xs text-zinc-400 text-center">{t("meetingStart")}</p>
-        <TimeInput testid="meeting-start-quick" value={val} onChange={setVal} onCancel={() => setOpen("")}
+        <p className={`text-xs text-center ${tone.hint}`}>{t("meetingStart")}</p>
+        <TimeInput tone={tone} testid="meeting-start-quick" value={val} onChange={setVal} onCancel={() => setOpen("")}
           onSave={() => { const p = parse(val); if (!p) return; onMeetingStartChange(`${pad(p[0])}:${pad(p[1])}`); setOpen(""); }} />
       </div>
     );
@@ -81,12 +95,12 @@ export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange
   if (open === "menu") {
     return (
       <div className="space-y-1.5" data-testid="end-early-menu">
-      <p className="text-xs text-zinc-400 text-center">{t("endEarlyAsk")}</p>
+      <p className={`text-xs text-center ${tone.hint}`}>{t("endEarlyAsk")}</p>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <button onClick={() => earlier(2)} className={`${chip} bg-zinc-800 hover:bg-zinc-700`} data-testid="end-early-2">{t("minEarlier", { n: 2 })}</button>
-        <button onClick={() => earlier(5)} className={`${chip} bg-zinc-800 hover:bg-zinc-700`} data-testid="end-early-5">{t("minEarlier", { n: 5 })}</button>
-        <button onClick={() => { setVal([pad(autoEnd.getHours()), pad(autoEnd.getMinutes())]); setOpen("custom"); }} className={`${chip} bg-zinc-800 hover:bg-zinc-700`} data-testid="end-early-other">{t("otherTime")}</button>
-        <button onClick={() => setOpen("")} className="inline-flex items-center justify-center rounded-xl w-9 h-9 bg-zinc-700 hover:bg-zinc-600" aria-label={t("cancel")}>
+        <button onClick={() => earlier(2)} className={`${chip} ${tone.chip}`} data-testid="end-early-2">{t("minEarlier", { n: 2 })}</button>
+        <button onClick={() => earlier(5)} className={`${chip} ${tone.chip}`} data-testid="end-early-5">{t("minEarlier", { n: 5 })}</button>
+        <button onClick={() => { setVal([pad(autoEnd.getHours()), pad(autoEnd.getMinutes())]); setOpen("custom"); }} className={`${chip} ${tone.chip}`} data-testid="end-early-other">{t("otherTime")}</button>
+        <button onClick={() => setOpen("")} className={`inline-flex items-center justify-center rounded-xl w-9 h-9 ${tone.close}`} aria-label={t("cancel")}>
           <X className="w-4 h-4" />
         </button>
       </div>
@@ -96,12 +110,12 @@ export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange
   return (
     <div className="flex flex-wrap items-center justify-center gap-2" data-testid="end-early">
       {!meetingStart && onMeetingStartChange && (
-        <button onClick={() => { setVal(["", ""]); setOpen("meeting"); }} className={`${chip} bg-cyan-700 hover:bg-cyan-600 text-white font-bold`} data-testid="meeting-start-quick-btn">
+        <button onClick={() => { setVal(["", ""]); setOpen("meeting"); }} className={`${chip} ${tone.meeting} font-bold`} data-testid="meeting-start-quick-btn">
           <CalendarClock className="w-4 h-4" /> {t("setMeetingStart")}
         </button>
       )}
-      <button onClick={() => setOpen("menu")} className={`${chip} bg-zinc-800 hover:bg-zinc-700 text-zinc-200`} data-testid="end-early-btn">
-        <Megaphone className="w-4 h-4 text-yellow-400" /> {t("endEarly")}
+      <button onClick={() => setOpen("menu")} className={`${chip} ${tone.chip}`} data-testid="end-early-btn">
+        <Megaphone className={`w-4 h-4 ${tone.icon}`} /> {t("endEarly")}
       </button>
     </div>
   );

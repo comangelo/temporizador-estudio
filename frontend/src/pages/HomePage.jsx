@@ -1384,38 +1384,46 @@ export default function HomePage() {
             {/* Plan de hoy (antes de cargar el artículo): compacto */}
             {(() => {
               const hhmm = (d) => d.toLocaleTimeString(currentLocale(), { hour: '2-digit', minute: '2-digit', hour12: false });
-              const fullEndPreview = new Date(Date.now() + totalDuration * 60 * 1000);
+              const nowD = new Date();
+              // Antes de la hora del estudio se calcula como si empezara a su hora; si no, desde ahora
+              const waiting = !!todayMeeting && nowD < todayMeeting.studyStart;
+              const startRef = waiting ? todayMeeting.studyStart : nowD;
+              const fullEndPreview = new Date(startRef.getTime() + totalDuration * 60 * 1000);
               const targetPreview = manualEndTime || todayMeeting?.end || null;
               const endPreview = targetPreview && targetPreview < fullEndPreview ? targetPreview : fullEndPreview;
-              const durationPreview = Math.min(totalDuration, Math.max(0, Math.round((endPreview.getTime() - Date.now()) / 60000)));
-              // Hora de fin sin cambios a mano: la de la reunión si toca, si no ahora + duración
+              const durationPreview = Math.min(totalDuration, Math.max(0, Math.round((endPreview.getTime() - startRef.getTime()) / 60000)));
+              // Hora de fin sin cambios a mano: la de la reunión si toca, si no la de la duración
               const autoEnd = todayMeeting?.end && todayMeeting.end < fullEndPreview ? todayMeeting.end : fullEndPreview;
+              const minsLeft = waiting ? Math.max(1, Math.ceil((todayMeeting.studyStart.getTime() - nowD.getTime()) / 60000)) : 0;
+              const inTxt = minsLeft >= 60 ? `${Math.floor(minsLeft / 60)} h ${String(minsLeft % 60).padStart(2, '0')} min` : `${minsLeft} min`;
+              const headline = waiting ? t('startsIn', { t: inTxt }) : todayMeeting ? t('studyTimeNow') : t('studyOfN', { n: durationPreview });
+              const subline = todayMeeting
+                ? t('meetingLine', { start: hhmm(todayMeeting.start), from: hhmm(todayMeeting.studyStart), to: hhmm(todayMeeting.end) })
+                : t('ifStartNow', { t: hhmm(endPreview) });
               return (
-                <div className="rounded-2xl bg-zinc-900 text-white p-4 shadow-xl border border-zinc-800" data-testid="start-plan-card">
-                  <p className="text-[11px] font-bold tracking-[0.2em] text-zinc-400 uppercase">
-                    {t('planToday', { n: durationPreview })}{manualEndTime ? ` · ${t('manualEnd')}` : todayMeeting ? ` · ${t('meetingEnd')}` : ''}
+                // Tarjeta «Plan de hoy»: del color del tema elegido (y en tono oscuro en el modo oscuro)
+                <div className="plan-card rounded-3xl p-5 text-white" data-testid="start-plan-card">
+                  <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-white/80">
+                    {t('planTodayShort')}{manualEndTime ? ` · ${t('manualEnd')}` : todayMeeting ? ` · ${t('meetingEnd')}` : ''}
                   </p>
-                  {todayMeeting && !manualEndTime && (
-                    <p className="mt-1 text-xs text-zinc-400" data-testid="meeting-line">
-                      {t('meetingLine', { start: hhmm(todayMeeting.start), from: hhmm(todayMeeting.studyStart), to: hhmm(todayMeeting.end) })}
-                    </p>
-                  )}
-                  <div className="mt-2 grid grid-cols-3 gap-2 text-center items-end">
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{t("now")}</p>
-                      <p className="text-2xl sm:text-3xl font-black tabular-nums">{hhmm(new Date())}</p>
+                  <p className="plan-card-head mt-1 font-extrabold leading-tight" data-testid="plan-headline">{headline}</p>
+                  <p className="mt-1 text-sm text-white/90" data-testid="meeting-line">{subline}</p>
+                  <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                    <div className="plan-tile">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-white/80">{t("now")}</p>
+                      <p className="text-2xl font-black tabular-nums">{hhmm(nowD)}</p>
                     </div>
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{t("ends")}</p>
-                      <p className="text-2xl sm:text-3xl font-black tabular-nums text-yellow-400" data-testid="start-end-time">{hhmm(endPreview)}</p>
+                    <div className="plan-tile">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-white/80">{t("ends")}</p>
+                      <p className="text-2xl font-black tabular-nums" data-testid="start-end-time">{hhmm(endPreview)}</p>
                     </div>
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{t("duration")}</p>
-                      <p className="text-2xl sm:text-3xl font-black tabular-nums text-orange-400">{durationPreview}<span className="text-sm ml-0.5">min</span></p>
+                    <div className="plan-tile">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-white/80">{t("duration")}</p>
+                      <p className="text-2xl font-black tabular-nums">{durationPreview}<span className="text-sm ml-0.5">min</span></p>
                     </div>
                   </div>
-                  <div className="mt-3">
-                    <EndEarly autoEnd={autoEnd} manualEndTime={manualEndTime} onManualEndTimeChange={setManualEndTime}
+                  <div className="mt-4">
+                    <EndEarly tone="glass" autoEnd={autoEnd} manualEndTime={manualEndTime} onManualEndTimeChange={setManualEndTime}
                       meetingStart={meetingStart} onMeetingStartChange={setMeetingStart} />
                   </div>
                 </div>
