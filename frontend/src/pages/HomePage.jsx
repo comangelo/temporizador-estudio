@@ -1407,8 +1407,8 @@ export default function HomePage() {
                     {t('planTodayShort')}{manualEndTime ? ` · ${t('manualEnd')}` : todayMeeting ? ` · ${t('meetingEnd')}` : ''}
                   </p>
                   <p className="plan-card-head mt-1 font-extrabold leading-tight" data-testid="plan-headline">{headline}</p>
-                  <p className="mt-1 text-sm text-white/90" data-testid="meeting-line">{subline}</p>
-                  <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                  <p className="plan-sub mt-1 text-sm text-white/90" data-testid="meeting-line">{subline}</p>
+                  <div className="plan-tiles mt-4 grid grid-cols-3 gap-2 text-center">
                     <div className="plan-tile">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-white/80">{t("now")}</p>
                       <p className="text-2xl font-black tabular-nums">{hhmm(nowD)}</p>
@@ -1422,7 +1422,7 @@ export default function HomePage() {
                       <p className="text-2xl font-black tabular-nums">{durationPreview}<span className="text-sm ml-0.5">min</span></p>
                     </div>
                   </div>
-                  <div className="mt-4">
+                  <div className="plan-actions mt-4">
                     <EndEarly tone="glass" autoEnd={autoEnd} manualEndTime={manualEndTime} onManualEndTimeChange={setManualEndTime}
                       meetingStart={meetingStart} onMeetingStartChange={setMeetingStart}
                       circuitVisit={circuitVisitMode} onCircuitVisitChange={setCircuitVisitMode} />
