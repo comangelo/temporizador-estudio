@@ -746,3 +746,22 @@ html .pm-ring.pm-layout-panel { --ring-chip-fg: var(--state); --theme-bg: #18181
   .sab-label { display: none; }
   .sab-comment { flex: 0 0 auto; gap: 8px; }
 }
+
+/* Tarjeta «Plan de hoy»: toma el color del tema elegido; en el modo oscuro, el mismo color
+   mezclado con la paleta oscura elegida (AMOLED, pizarra, bosque…) para no deslumbrar */
+.plan-card {
+  background: linear-gradient(135deg, rgb(var(--brand-700)) 0%, rgb(var(--brand-500)) 100%);
+  box-shadow: 0 10px 28px rgb(var(--brand-600) / .32);
+}
+html[data-mode="dark"] .plan-card {
+  /* Modo oscuro: los tonos de la paleta oscura elegida, con un brillo del color de acento */
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, rgb(var(--brand-500)) 38%, transparent) 0%, transparent 60%),
+    linear-gradient(135deg, rgb(var(--zinc-700)) 0%, rgb(var(--zinc-800)) 100%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+  border: 1px solid color-mix(in srgb, rgb(var(--brand-500)) 28%, rgb(var(--zinc-700)));
+}
+html[data-mode="dark"] .plan-card-head { color: rgb(var(--brand-400)); }
+.plan-card-head { font-size: clamp(26px, 8vw, 36px); }
+.plan-tile { background: rgb(255 255 255 / .16); border-radius: 16px; padding: 8px 4px; }
+html[data-mode="dark"] .plan-tile { background: rgb(255 255 255 / .08); }
