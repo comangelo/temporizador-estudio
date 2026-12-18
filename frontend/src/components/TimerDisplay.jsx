@@ -74,22 +74,21 @@ export function TimerDisplay({
   }, [currentTime, totalDuration, meetingEndTime]);
 
   const started = !!startTime;
-  const remainingColor = isOvertime ? "text-rose-400" : isLowTime ? "text-rose-300" : "text-orange-400";
 
   return (
     <div
-      className="rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-800 text-white shadow-xl border border-zinc-700 p-4 sm:p-5"
+      className="plan-card rounded-3xl text-white p-4 sm:p-5"
       data-testid="main-timer-card"
     >
       <div data-testid="time-schedule-card">
         {/* Cabecera */}
         <div className="flex items-center justify-between gap-2 mb-3">
-          <p className="text-[11px] sm:text-xs font-bold tracking-[0.15em] text-zinc-400 uppercase">
-            {!started && <>{t('planToday', { n: displayDuration })}</>}
+          <p className="text-[11px] sm:text-xs font-bold tracking-[0.15em] text-white/80 uppercase">
+            {!started && <>{t('planToday', { n: displayDuration })}{manualEndTime ? ` · ${t("manual")}` : meetingEndTime ? ` · ${t("meetingEnd")}` : ""}</>}
             {started && (
               <>
                 {isTimerRunning ? t("running") : t("paused")} · {t("started")}{" "}
-                <span className="text-emerald-400" data-testid="start-time-display">{formatClockTime(startTime)}</span>
+                <span className="text-white font-black" data-testid="start-time-display">{formatClockTime(startTime)}</span>
               </>
             )}
           </p>
@@ -97,7 +96,7 @@ export function TimerDisplay({
             <div className="flex items-center gap-1.5">
               <button
                 onClick={onToggle}
-                className="w-9 h-9 rounded-xl bg-zinc-700 hover:bg-zinc-600 flex items-center justify-center"
+                className="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center"
                 aria-label={isTimerRunning ? t("pause") : t("resume")}
                 data-testid="timer-toggle-btn"
               >
@@ -105,44 +104,44 @@ export function TimerDisplay({
               </button>
               <button
                 onClick={onReset}
-                className="w-9 h-9 rounded-xl bg-zinc-700 hover:bg-zinc-600 flex items-center justify-center"
+                className="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center"
                 aria-label={t("restart")}
                 title={t("restart")}
                 data-testid="timer-reset-btn"
               >
-                <RotateCcw className="w-4 h-4 text-zinc-300" />
+                <RotateCcw className="w-4 h-4 text-white" />
               </button>
             </div>
           )}
         </div>
 
         {/* Ahora · Termina · Duración/Restante */}
-        <div className="grid grid-cols-3 gap-2 text-center items-start">
-          <div>
-            <p className="text-[10px] sm:text-[11px] font-bold tracking-wider text-zinc-400 uppercase">{t("now")}</p>
+        <div className="grid grid-cols-3 gap-2 text-center items-stretch">
+          <div className="plan-tile">
+            <p className="text-[10px] sm:text-[11px] font-bold tracking-wider text-white/80 uppercase leading-tight">{t("now")}</p>
             <p className="text-2xl sm:text-3xl font-black tabular-nums" data-testid="current-time-display">{formatClockTime(currentTime)}</p>
           </div>
-          <div>
-            <p className="text-[10px] sm:text-[11px] font-bold tracking-wider text-zinc-400 uppercase">
-              {t("ends")}{!started ? (manualEndTime ? ` (${t("manual")})` : meetingEndTime ? ` (${t("meetingEnd")})` : "") : ""}
+          <div className={`plan-tile ${isOvertime || isLowTime ? "plan-tile-alert" : ""}`}>
+            <p className="text-[10px] sm:text-[11px] font-bold tracking-wider text-white/80 uppercase leading-tight">
+              {t("ends")}
             </p>
             <p
-              className={`text-2xl sm:text-3xl font-black tabular-nums ${isOvertime || isLowTime ? "text-rose-400" : "text-yellow-400"}`}
+              className="text-2xl sm:text-3xl font-black tabular-nums"
               data-testid="end-time-display"
             >
               {formatClockTime(displayEndTime)}
             </p>
           </div>
-          <div>
-            <p className="text-[10px] sm:text-[11px] font-bold tracking-wider text-zinc-400 uppercase">
+          <div className={`plan-tile ${isOvertime ? "plan-tile-alert" : ""}`}>
+            <p className="text-[10px] sm:text-[11px] font-bold tracking-wider text-white/80 uppercase leading-tight">
               {started ? (isOvertime ? t("over") : t("remaining")) : t("duration")}
             </p>
             {started ? (
-              <p className={`text-2xl sm:text-3xl font-black tabular-nums ${remainingColor} ${isOvertime ? "animate-pulse" : ""}`} data-testid="remaining-time">
+              <p className={`text-2xl sm:text-3xl font-black tabular-nums ${isOvertime ? "animate-pulse" : ""}`} data-testid="remaining-time">
                 {isOvertime ? `-${formatTime(overtimeSeconds)}` : formatTime(Math.max(0, remainingTime))}
               </p>
             ) : (
-              <p className={`text-2xl sm:text-3xl font-black tabular-nums ${manualEndTime || meetingEndTime ? "text-cyan-400" : "text-orange-400"}`}>
+              <p className="text-2xl sm:text-3xl font-black tabular-nums">
                 {displayDuration}<span className="text-sm ml-0.5">min</span>
               </p>
             )}
@@ -152,28 +151,28 @@ export function TimerDisplay({
         {/* Antes de empezar: «Terminar antes» (la hora de fin sale de la reunión) y visita del superintendente */}
         {!started && (
           <div className="mt-4 space-y-2">
-            <EndEarly autoEnd={autoEnd} manualEndTime={manualEndTime} onManualEndTimeChange={onManualEndTimeChange}
+            <EndEarly tone="glass" autoEnd={autoEnd} manualEndTime={manualEndTime} onManualEndTimeChange={onManualEndTimeChange}
               meetingStart={meetingStart} onMeetingStartChange={onMeetingStartChange}
               circuitVisit={circuitVisitMode} onCircuitVisitChange={onCircuitVisitChange ? (v) => onCircuitVisitChange(!!v) : undefined} />
           </div>
         )}
         {!started && circuitVisitMode && (
-          <p className="text-[11px] text-indigo-200 text-center mt-2">{t("circuitPlanNote", { n: circuitVisitMinutes })}</p>
+          <p className="text-[11px] text-white/85 text-center mt-2">{t("circuitPlanNote", { n: circuitVisitMinutes })}</p>
         )}
 
         {/* Durante el estudio: progreso, aviso de 5 minutos y tiempo por pregunta */}
         {started && (
           <div className="mt-4 space-y-2">
             {studyBar ? (
-              <StudyBar bar={studyBar} variant="dark" className="pt-2 pb-1" />
+              <StudyBar bar={studyBar} variant="color" className="pt-2 pb-1" />
             ) : (
-              <div className="h-2 rounded-full bg-zinc-700 overflow-hidden">
-                <div className="h-full bg-orange-500 rounded-full transition-all duration-1000" style={{ width: `${Math.min(100, progressPercentage)}%` }} />
+              <div className="h-2 rounded-full bg-white/25 overflow-hidden">
+                <div className="h-full bg-white rounded-full transition-all duration-1000" style={{ width: `${Math.min(100, progressPercentage)}%` }} />
               </div>
             )}
-            <p className="flex items-center justify-center gap-1.5 text-xs text-zinc-400">
+            <p className="flex items-center justify-center gap-1.5 text-xs text-white/80">
               <Clock className="w-3.5 h-3.5" /> {t("elapsed")}{" "}
-              <b className="text-zinc-200 tabular-nums" data-testid="elapsed-time">{formatTime(elapsedTime)}</b> · {Math.round(progressPercentage)}%
+              <b className="text-white tabular-nums" data-testid="elapsed-time">{formatTime(elapsedTime)}</b> · {Math.round(progressPercentage)}%
             </p>
             {(showFiveMinuteWarning || (fiveMinuteWarningEnabled && isOvertime)) && (
               <div className={`rounded-xl px-3 py-2 flex items-center justify-center gap-2 animate-pulse ${isOvertime ? "bg-red-600/90" : "bg-yellow-400 text-zinc-900"}`} data-testid="five-minute-warning">
@@ -192,12 +191,12 @@ export function TimerDisplay({
 
         {perQuestion !== undefined && perQuestion !== null && (
           <div className={`mt-3 rounded-xl px-3 py-1.5 flex items-center justify-center gap-2 text-xs sm:text-sm ${
-            isTimerRunning && perQuestion < 20 ? "bg-orange-500/20 text-orange-200" : "bg-zinc-700/50 text-zinc-300"
+            isTimerRunning && perQuestion < 20 ? "bg-black/25 text-white" : "bg-white/15 text-white/90"
           }`} data-testid="per-question-info">
             <MessagesSquare className="w-4 h-4 shrink-0" />
             <span>{tx("commentsPerQuestion", { time: <b key="t" className="tabular-nums">{Math.round(perQuestion)} s</b> }).map((p, i) => <Fragment key={i}>{p}</Fragment>)}</span>
             {isTimerRunning && plannedPerQuestion && Math.abs(perQuestion - plannedPerQuestion) >= 1 && (
-              <span className={`text-xs font-semibold ${perQuestion >= plannedPerQuestion ? "text-green-400" : "text-orange-300"}`}>
+              <span className="text-xs font-bold text-white">
                 ({perQuestion >= plannedPerQuestion ? "+" : "−"}{Math.round(Math.abs(perQuestion - plannedPerQuestion))} s)
               </span>
             )}

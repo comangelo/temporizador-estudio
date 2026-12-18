@@ -765,3 +765,5 @@ html[data-mode="dark"] .plan-card-head { color: rgb(var(--brand-400)); }
 .plan-card-head { font-size: clamp(26px, 8vw, 36px); }
 .plan-tile { background: rgb(255 255 255 / .16); border-radius: 16px; padding: 8px 4px; }
 html[data-mode="dark"] .plan-tile { background: rgb(255 255 255 / .08); }
+/* Recuadro en aviso (quedan menos de 5 min o se ha pasado la hora) */
+.plan-tile-alert, html[data-mode="dark"] .plan-tile-alert { background: rgb(220 38 38 / .85); }
