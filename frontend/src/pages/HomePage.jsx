@@ -1424,7 +1424,8 @@ export default function HomePage() {
                   </div>
                   <div className="mt-4">
                     <EndEarly tone="glass" autoEnd={autoEnd} manualEndTime={manualEndTime} onManualEndTimeChange={setManualEndTime}
-                      meetingStart={meetingStart} onMeetingStartChange={setMeetingStart} />
+                      meetingStart={meetingStart} onMeetingStartChange={setMeetingStart}
+                      circuitVisit={circuitVisitMode} onCircuitVisitChange={setCircuitVisitMode} />
                   </div>
                 </div>
               );

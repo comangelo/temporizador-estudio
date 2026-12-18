@@ -1,5 +1,4 @@
-import { Play, Pause, RotateCcw, AlertCircle, MessagesSquare, Briefcase, Clock } from "lucide-react";
-import { Switch } from "@/components/ui/switch";
+import { Play, Pause, RotateCcw, AlertCircle, MessagesSquare, Clock } from "lucide-react";
 import { formatTime, formatClockTime } from "../utils/timeFormatters";
 import { Fragment, useMemo, useState, useEffect } from "react";
 import { t, tx } from "@/i18n";
@@ -154,24 +153,8 @@ export function TimerDisplay({
         {!started && (
           <div className="mt-4 space-y-2">
             <EndEarly autoEnd={autoEnd} manualEndTime={manualEndTime} onManualEndTimeChange={onManualEndTimeChange}
-              meetingStart={meetingStart} onMeetingStartChange={onMeetingStartChange} />
-            {onCircuitVisitChange && (
-              <div className="flex justify-center">
-                <label
-                  className={`rounded-xl px-3 py-2 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${circuitVisitMode ? "bg-indigo-600" : "bg-zinc-700/80 hover:bg-zinc-700"}`}
-                  data-testid="plan-circuit-visit"
-                >
-                  <Briefcase className="w-4 h-4 shrink-0" />
-                  <span className="leading-tight text-left whitespace-nowrap">{t("circuitShort")}</span>
-                  <Switch
-                    checked={!!circuitVisitMode}
-                    onCheckedChange={(v) => onCircuitVisitChange(!!v)}
-                    className="data-[state=checked]:bg-indigo-300 scale-90"
-                    data-testid="plan-circuit-visit-switch"
-                  />
-                </label>
-              </div>
-            )}
+              meetingStart={meetingStart} onMeetingStartChange={onMeetingStartChange}
+              circuitVisit={circuitVisitMode} onCircuitVisitChange={onCircuitVisitChange ? (v) => onCircuitVisitChange(!!v) : undefined} />
           </div>
         )}
         {!started && circuitVisitMode && (

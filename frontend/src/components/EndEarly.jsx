@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Megaphone, Check, X, RotateCcw, CalendarClock } from "lucide-react";
+import { Megaphone, Check, X, RotateCcw, CalendarClock, Briefcase } from "lucide-react";
 import { t } from "@/i18n";
 
 /**
@@ -19,12 +19,12 @@ const hhmm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const TONES = {
   dark: {
     field: "bg-zinc-800 border-yellow-500/60 text-yellow-300 focus:border-yellow-400", colon: "text-yellow-400",
-    chip: "bg-zinc-800 hover:bg-zinc-700 text-zinc-200", close: "bg-zinc-700 hover:bg-zinc-600", save: "bg-emerald-600 hover:bg-emerald-500 text-white",
+    chip: "bg-zinc-800 hover:bg-zinc-700 text-zinc-200", chipOn: "bg-indigo-600 hover:bg-indigo-500 text-white", close: "bg-zinc-700 hover:bg-zinc-600", save: "bg-emerald-600 hover:bg-emerald-500 text-white",
     hint: "text-zinc-400", state: "text-cyan-300", undo: "bg-zinc-800 hover:bg-zinc-700 text-cyan-300", meeting: "bg-cyan-700 hover:bg-cyan-600 text-white", icon: "text-yellow-400",
   },
   glass: {
     field: "bg-white/15 border-white/60 text-white placeholder:text-white/60 focus:border-white", colon: "text-white",
-    chip: "bg-white/20 hover:bg-white/30 text-white", close: "bg-white/15 hover:bg-white/25 text-white", save: "bg-white hover:bg-white/90 text-zinc-900",
+    chip: "bg-white/20 hover:bg-white/30 text-white", chipOn: "bg-white hover:bg-white/90 text-zinc-900", close: "bg-white/15 hover:bg-white/25 text-white", save: "bg-white hover:bg-white/90 text-zinc-900",
     hint: "text-white/85", state: "text-white", undo: "bg-white/20 hover:bg-white/30 text-white", meeting: "bg-white hover:bg-white/90 text-zinc-900", icon: "text-white",
   },
 };
@@ -51,7 +51,7 @@ function TimeInput({ value, onChange, onSave, onCancel, testid, tone }) {
   );
 }
 
-export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange, meetingStart, onMeetingStartChange, tone: toneName = "dark" }) {
+export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange, meetingStart, onMeetingStartChange, tone: toneName = "dark", circuitVisit, onCircuitVisitChange }) {
   const tone = TONES[toneName] || TONES.dark;
   // "" | "menu" | "custom" | "meeting"
   const [open, setOpen] = useState("");
@@ -62,6 +62,12 @@ export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange
     const hh = parseInt(h, 10), mm = parseInt(m, 10);
     return hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59 ? [hh, mm] : null;
   };
+  const circuitBtn = onCircuitVisitChange ? (
+    <button onClick={() => onCircuitVisitChange(!circuitVisit)} aria-pressed={!!circuitVisit}
+      className={`${chip} w-full h-auto min-h-9 justify-center px-3 text-[13px] whitespace-nowrap ${circuitVisit ? tone.chipOn : tone.chip}`} data-testid="plan-circuit-visit">
+      {circuitVisit ? <Check className="w-4 h-4" /> : <Briefcase className={`w-4 h-4 ${tone.icon}`} />} {t("circuitShort")}
+    </button>
+  ) : null;
   const earlier = (min) => { onManualEndTimeChange(new Date(autoEnd.getTime() - min * 60000)); setOpen(""); };
 
   // Ya se ha adelantado el fin: se dice cuánto y se puede deshacer
@@ -108,15 +114,16 @@ export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange
     );
   }
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2" data-testid="end-early">
+    <div className={`grid gap-2 ${circuitBtn ? "grid-cols-[minmax(0,1fr)_auto]" : "grid-cols-1 justify-items-center"}`} data-testid="end-early">
       {!meetingStart && onMeetingStartChange && (
-        <button onClick={() => { setVal(["", ""]); setOpen("meeting"); }} className={`${chip} ${tone.meeting} font-bold`} data-testid="meeting-start-quick-btn">
+        <button onClick={() => { setVal(["", ""]); setOpen("meeting"); }} className={`${chip} ${tone.meeting} font-bold justify-center ${circuitBtn ? "col-span-2" : ""}`} data-testid="meeting-start-quick-btn">
           <CalendarClock className="w-4 h-4" /> {t("setMeetingStart")}
         </button>
       )}
-      <button onClick={() => setOpen("menu")} className={`${chip} ${tone.chip}`} data-testid="end-early-btn">
-        <Megaphone className={`w-4 h-4 ${tone.icon}`} /> {t("endEarly")}
+      <button onClick={() => setOpen("menu")} className={`${chip} ${tone.chip} justify-center ${circuitBtn ? "w-full h-auto min-h-9 py-1.5 px-2.5 text-[13px] leading-tight" : ""}`} data-testid="end-early-btn">
+        <Megaphone className={`w-4 h-4 shrink-0 ${tone.icon}`} /> <span className="text-center">{t("endEarly")}</span>
       </button>
+      {circuitBtn}
     </div>
   );
 }
