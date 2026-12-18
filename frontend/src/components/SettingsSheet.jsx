@@ -103,6 +103,93 @@ function Choice({ options, value, onChange, active = "bg-brand-500 text-white", 
   );
 }
 
+
+/* Vista en miniatura de cada diseño del modo presentación (para elegirlo de un vistazo) */
+function LayoutPreview({ id }) {
+  const G = "#16a34a";
+  const btns = (
+    <div className="absolute left-[8%] right-[8%] bottom-[6%] flex gap-[6%]">
+      <span className="flex-1 h-[9px] rounded-[3px]" style={{ background: "#ea580c" }} />
+      <span className="flex-1 h-[9px] rounded-[3px]" style={{ background: id === "panel" || id === "semaforo" ? "#2563eb" : G }} />
+    </div>
+  );
+  const clock = (color, w = "56%") => <span className="block h-[9px] rounded-[3px] mx-auto" style={{ width: w, background: color }} />;
+  const box = "relative w-full aspect-[9/15] rounded-[10px] overflow-hidden border border-black/10";
+  if (id === "panel") return (
+    <div className={box} style={{ background: "#18181b" }}>
+      <div className="absolute top-[8%] left-[10%] right-[10%] flex gap-[6%]">{[0, 1, 2].map((i) => <span key={i} className="flex-1 h-[5px] rounded-sm bg-white/30" />)}</div>
+      <div className="absolute top-[24%] left-[10%] right-[10%] h-[40%] rounded-[6px] flex items-center justify-center" style={{ background: G }}>{clock("rgba(255,255,255,.95)", "62%")}</div>
+      {btns}
+    </div>
+  );
+  if (id === "semaforo") return (
+    <div className={box} style={{ background: G }}>
+      <span className="absolute top-[10%] left-[22%] right-[22%] h-[5px] rounded-sm bg-white/50" />
+      <div className="absolute top-[34%] left-0 right-0">{clock("#fff", "66%")}</div>
+      <span className="absolute top-[52%] left-[30%] right-[30%] h-[4px] rounded-sm bg-white/60" />
+      {btns}
+    </div>
+  );
+  if (id === "bar") return (
+    <div className={box} style={{ background: "#e7f3ea" }}>
+      <span className="absolute top-[10%] left-[22%] right-[22%] h-[5px] rounded-sm bg-black/15" />
+      <div className="absolute top-[30%] left-0 right-0">{clock("#27272a", "62%")}</div>
+      <div className="absolute top-[52%] left-[10%] right-[10%] h-[8px] rounded-full overflow-hidden flex" style={{ background: "#c7e5cf" }}>
+        <span className="h-full" style={{ width: "45%", background: G }} /><span className="ml-auto h-full" style={{ width: "22%", background: "repeating-linear-gradient(45deg,#fde68a 0 3px,#fef3c7 3px 6px)" }} />
+      </div>
+      {btns}
+    </div>
+  );
+  if (id === "fill") return (
+    <div className={box} style={{ background: "#f4f7f4" }}>
+      <div className="absolute left-0 right-0 bottom-0 h-[58%]" style={{ background: "#c9ebd3", borderTop: `2px solid ${G}` }} />
+      <span className="absolute top-[10%] left-[22%] right-[22%] h-[5px] rounded-sm bg-black/15" />
+      <div className="absolute top-[32%] left-0 right-0">{clock("#27272a", "62%")}</div>
+      {btns}
+    </div>
+  );
+  return ( // ring
+    <div className={box} style={{ background: "#e7f3ea" }}>
+      <span className="absolute top-[8%] left-[22%] right-[22%] h-[5px] rounded-sm bg-black/15" />
+      <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-[66%] aspect-square rounded-full flex items-center justify-center"
+        style={{ background: `conic-gradient(${G} 0 65%, #c7e5cf 65% 100%)` }}>
+        <div className="w-[78%] aspect-square rounded-full flex items-center justify-center" style={{ background: "#e7f3ea" }}>{clock("#27272a", "60%")}</div>
+      </div>
+      {btns}
+    </div>
+  );
+}
+
+function LayoutPicker({ value, onChange }) {
+  const c = useContext(ThemeCtx);
+  const current = LAYOUTS.find((l) => l.id === value) || LAYOUTS[0];
+  return (
+    <div>
+      <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label={t("presentationLayout")}>
+        {LAYOUTS.map((l) => {
+          const on = l.id === current.id;
+          return (
+            <button key={l.id} role="radio" aria-checked={on} onClick={() => onChange(l.id)}
+              className={`relative rounded-2xl p-1.5 flex flex-col items-center gap-1.5 transition-all ${on ? "ring-2 ring-brand-500 shadow-md" : ""} ${c.chip}`}
+              data-testid={`layout-option-${l.id}`}>
+              <LayoutPreview id={l.id} />
+              <span className={`text-[11px] font-semibold leading-tight text-center ${on ? "text-brand-600" : ""}`}>{t(`layout_${l.id}`)}</span>
+              {on && (
+                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-brand-500 text-white flex items-center justify-center shadow">
+                  <Check className="w-3 h-3" strokeWidth={3} />
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <p className={`mt-2 text-xs ${c.muted}`} data-testid="layout-description">
+        <b className={c.text}>{t(`layout_${current.id}`)}:</b> {t(`layout_${current.id}_desc`)}
+      </p>
+    </div>
+  );
+}
+
 function Toggle({ icon: Icon, label, hint, checked, onChange, testid, color = "text-green-500" }) {
   const c = useContext(ThemeCtx);
   return (
@@ -484,41 +571,49 @@ export function SettingsSheet({
                 {!darkMode && (
                   <div className="space-y-1.5" data-testid="light-variants">
                     <p className={`text-xs flex items-center gap-1 ${c.muted}`}><Palette className="w-3 h-3" /> {t("lightVariant")}</p>
+                    <div className="grid grid-cols-3 gap-2">
                     {Object.entries(lightThemes).map(([key, th]) => (
-                      <button key={key} onClick={() => setLightTheme(key)} data-testid={`light-theme-${key}`}
-                        className={`w-full flex items-center gap-3 rounded-xl px-3 py-2 text-left border ${lightTheme === key ? "ring-2 ring-brand-500" : ""}`}
+                      <button key={key} onClick={() => setLightTheme(key)} data-testid={`light-theme-${key}`} title={t(`ltheme_${key}_desc`)}
+                        className={`relative rounded-2xl px-2 py-2.5 flex flex-col items-center gap-1.5 border transition-all ${lightTheme === key ? "ring-2 ring-brand-500 shadow-md" : ""}`}
                         style={{ backgroundColor: th.colors.panel, borderColor: th.colors.border, color: '#1e293b' }}>
-                        <span className="w-5 h-5 rounded-full border-2 shrink-0" style={{ backgroundColor: th.colors.bg, borderColor: th.colors.border }} />
-                        <span className="flex-1 min-w-0">
-                          <span className="block text-sm font-semibold">{t(`ltheme_${key}`)}</span>
-                          <span className="block text-[11px] opacity-70">{t(`ltheme_${key}_desc`)}</span>
+                        <span className="relative w-9 h-9 rounded-full border-2 flex items-center justify-center" style={{ backgroundColor: th.colors.bg, borderColor: th.colors.border }}>
+                          <span className="w-4 h-4 rounded-full" style={{ backgroundColor: th.colors.accent }} />
                         </span>
-                        {lightTheme === key && <Check className="w-4 h-4 text-brand-500" />}
+                        <span className="text-[12px] font-semibold leading-tight text-center">{t(`ltheme_${key}`)}</span>
+                        {lightTheme === key && (
+                          <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full flex items-center justify-center text-white" style={{ backgroundColor: th.colors.accent }}>
+                            <Check className="w-2.5 h-2.5" strokeWidth={3} />
+                          </span>
+                        )}
                       </button>
                     ))}
+                    </div>
                   </div>
                 )}
                 {darkMode && (
                   <div className="space-y-1.5" data-testid="dark-variants">
                     <p className={`text-xs flex items-center gap-1 ${c.muted}`}><Palette className="w-3 h-3" /> {t("darkVariant")}</p>
+                    <div className="grid grid-cols-3 gap-2">
                     {Object.entries(darkThemes).map(([key, th]) => (
-                      <button key={key} onClick={() => setDarkTheme(key)}
-                        className={`w-full flex items-center gap-3 rounded-xl px-3 py-2 text-left ${darkTheme === key ? "ring-2 ring-brand-500" : ""} ${c.chip}`}>
-                        <span className="w-5 h-5 rounded-full border-2 shrink-0" style={{ backgroundColor: th.colors.panel, borderColor: th.colors.border }} />
-                        <span className="flex-1 min-w-0">
-                          <span className="block text-sm font-semibold">{t(`theme_${key}`)}</span>
-                          <span className={`block text-[11px] ${c.subtle}`}>{t(`theme_${key}_desc`)}</span>
-                        </span>
-                        {darkTheme === key && <Check className="w-4 h-4 text-brand-500" />}
+                      <button key={key} onClick={() => setDarkTheme(key)} data-testid={`dark-theme-${key}`} title={t(`theme_${key}_desc`)}
+                        className={`relative rounded-2xl px-2 py-2.5 flex flex-col items-center gap-1.5 border transition-all ${darkTheme === key ? "ring-2 ring-brand-500 shadow-md" : ""}`}
+                        style={{ backgroundColor: th.colors.panel, borderColor: th.colors.border, color: '#f4f4f5' }}>
+                        <span className="w-9 h-9 rounded-full border-2" style={{ backgroundColor: th.colors.bg || th.colors.panel, borderColor: th.colors.border }} />
+                        <span className="text-[12px] font-semibold leading-tight text-center">{t(`theme_${key}`)}</span>
+                        {darkTheme === key && (
+                          <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-brand-500 flex items-center justify-center text-white">
+                            <Check className="w-2.5 h-2.5" strokeWidth={3} />
+                          </span>
+                        )}
                       </button>
                     ))}
+                    </div>
                   </div>
                 )}
               </Section>
               <Section>
                 <Row icon={MonitorPlay} label={t("presentationLayout")} hint={t("presentationLayoutHint")} />
-                <Choice options={LAYOUTS.map((l) => ({ value: l.id, label: t(`layout_${l.id}`), description: t(`layout_${l.id}_desc`) }))}
-                  value={presentationLayout} onChange={setPresentationLayout} testid="layout-option" />
+                <LayoutPicker value={presentationLayout} onChange={setPresentationLayout} />
               </Section>
             </>
           )}

@@ -42,6 +42,9 @@ export const lightThemes = {
   mint: { colors: { bg: '#def1e5', panel: '#f6fcf8', border: '#cfe5d7', accent: '#047857' } },
   lavender: { colors: { bg: '#eae4f8', panel: '#faf8ff', border: '#ddd3f0', accent: '#6d28d9' } },
   pearl: { colors: { bg: '#e1e5ea', panel: '#f3f5f8', border: '#d4d9df', accent: '#334155' } },
+  garnet: { colors: { bg: '#f6e8eb', panel: '#fdf7f8', border: '#e9d3d9', accent: '#881337' } },
+  yellow: { colors: { bg: '#faf2c8', panel: '#fffcee', border: '#eee4ba', accent: '#a16207' } },
+  apple: { colors: { bg: '#e8f5d6', panel: '#fbfef5', border: '#d8eac4', accent: '#4d7c0f' } },
 };
 export const defaultLightTheme = 'classic';
 
