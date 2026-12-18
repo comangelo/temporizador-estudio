@@ -82,7 +82,7 @@ export function TimerDisplay({
     >
       <div data-testid="time-schedule-card">
         {/* Cabecera */}
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="plan-top flex items-center justify-between gap-2 mb-3">
           <p className="text-[11px] sm:text-xs font-bold tracking-[0.15em] text-white/80 uppercase">
             {!started && <>{t('planToday', { n: displayDuration })}{manualEndTime ? ` · ${t("manual")}` : meetingEndTime ? ` · ${t("meetingEnd")}` : ""}</>}
             {started && (
@@ -116,7 +116,7 @@ export function TimerDisplay({
         </div>
 
         {/* Ahora · Termina · Duración/Restante */}
-        <div className="grid grid-cols-3 gap-2 text-center items-stretch">
+        <div className="plan-tiles grid grid-cols-3 gap-2 text-center items-stretch">
           <div className="plan-tile">
             <p className="text-[10px] sm:text-[11px] font-bold tracking-wider text-white/80 uppercase leading-tight">{t("now")}</p>
             <p className="text-2xl sm:text-3xl font-black tabular-nums" data-testid="current-time-display">{formatClockTime(currentTime)}</p>
@@ -150,7 +150,7 @@ export function TimerDisplay({
 
         {/* Antes de empezar: «Terminar antes» (la hora de fin sale de la reunión) y visita del superintendente */}
         {!started && (
-          <div className="mt-4 space-y-2">
+          <div className="plan-actions mt-4 space-y-2">
             <EndEarly tone="glass" autoEnd={autoEnd} manualEndTime={manualEndTime} onManualEndTimeChange={onManualEndTimeChange}
               meetingStart={meetingStart} onMeetingStartChange={onMeetingStartChange}
               circuitVisit={circuitVisitMode} onCircuitVisitChange={onCircuitVisitChange ? (v) => onCircuitVisitChange(!!v) : undefined} />

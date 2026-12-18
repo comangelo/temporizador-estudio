@@ -792,6 +792,19 @@ html .pm-ring.pm-layout-panel { --ring-chip-fg: var(--state); --theme-bg: #18181
   .sab-main { font-size: 20px !important; }
   .sab-next { padding-left: 14px; padding-right: 14px; }
 }
+/* Pantalla dividida con algo más de altura: botones algo más bajos */
+@media (max-height: 640px) and (min-height: 501px) {
+  .sab-comment { min-height: 48px; }
+  .sab-next { min-height: 52px; }
+  .sab-main { font-size: 19px !important; }
+  .sab-pres { width: 52px; }
+}
+/* Columna estrecha (iPad en un tercio): que «INICIAR ESTUDIO» quepa entero */
+@media (max-width: 340px) {
+  .sab-main { font-size: 17px !important; letter-spacing: 0; }
+  .sab-next { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .sab-pres { width: 52px; }
+}
 /* Fila única y estrecha: en «Comentario» basta la mano y el número */
 @media (max-height: 500px) and (max-width: 380px) {
   .sab-label { display: none; }
@@ -818,3 +831,35 @@ html[data-mode="dark"] .plan-card-head { color: rgb(var(--brand-400)); }
 html[data-mode="dark"] .plan-tile { background: rgb(255 255 255 / .08); }
 /* Recuadro en aviso (quedan menos de 5 min o se ha pasado la hora) */
 .plan-tile-alert, html[data-mode="dark"] .plan-tile-alert { background: rgb(220 38 38 / .85); }
+
+/* ===== Tarjetas «Plan de hoy» y temporizador en pantalla dividida o ventana pequeña ===== */
+/* Poca altura (pantalla dividida, ventana flotante): todo más compacto para que quepa entero */
+@media (max-height: 640px) {
+  html .plan-card { padding: 14px 16px; border-radius: 20px; }
+  html .plan-card-head { font-size: 24px; margin-top: 2px; }
+  html .plan-card .plan-sub { font-size: 12.5px; margin-top: 2px; }
+  html .plan-card .plan-top { margin-bottom: 8px; }
+  html .plan-card .plan-top button { width: 32px; height: 32px; }
+  html .plan-card .plan-tiles { margin-top: 10px; gap: 6px; }
+  html .plan-card .plan-tile { padding: 4px 4px 5px; border-radius: 12px; }
+  html .plan-card .plan-tile > p:first-child { font-size: 9px; }
+  html .plan-card .plan-tile > p:last-child { font-size: 20px; line-height: 1.15; }
+  html .plan-card .plan-actions { margin-top: 10px; }
+  html .plan-card [data-testid="end-early"] button { min-height: 32px; padding-top: 4px; padding-bottom: 4px; }
+}
+/* Muy poca altura (móvil en horizontal partido): titular y datos en una sola franja */
+@media (max-height: 460px) {
+  html .plan-card-head { font-size: 20px; }
+  html .plan-card .plan-sub { display: none; }
+  html .plan-card .plan-tile > p:last-child { font-size: 18px; }
+}
+/* Ventana estrecha (iPad en un tercio, columna lateral): botones uno debajo del otro, en una línea */
+@media (max-width: 359px) {
+  html .plan-card { padding: 14px; }
+  html .plan-card-head { font-size: 22px; }
+  html .plan-card .plan-tiles { gap: 6px; }
+  html .plan-card .plan-tile > p:last-child { font-size: 19px; }
+  html .plan-card [data-testid="end-early"] { grid-template-columns: minmax(0, 1fr); }
+  html .plan-card [data-testid="end-early"] > * { grid-column: auto; }
+  html .plan-card [data-testid="end-early"] button { width: 100%; justify-content: center; white-space: nowrap; }
+}
