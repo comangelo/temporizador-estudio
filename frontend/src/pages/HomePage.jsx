@@ -57,6 +57,7 @@ import { UploadZone } from "@/components/UploadZone";
 import { SettingsSheet, speedLabel } from "@/components/SettingsSheet";
 import { PtVariantDialog } from "@/components/PtVariantDialog";
 import { AnalysisSummary } from "@/components/AnalysisSummary";
+import EndEarly from "@/components/EndEarly";
 import { TimerDisplay } from "@/components/TimerDisplay";
 import { ParagraphCard } from "@/components/ParagraphCard";
 import { FinalQuestionsSection } from "@/components/FinalQuestionsSection";
@@ -327,9 +328,6 @@ export default function HomePage() {
   const [segmentTimer, setSegmentTimer] = useState({ key: '', elapsed: 0 });
   
   // State for editing end time on initial screen (before PDF upload)
-  const [isEditingInitialEndTime, setIsEditingInitialEndTime] = useState(false);
-  const [initialEditHours, setInitialEditHours] = useState('');
-  const [initialEditMinutes, setInitialEditMinutes] = useState('');
 
 
   // Custom hooks
@@ -1146,6 +1144,8 @@ export default function HomePage() {
       manualEndTime={manualEndTime}
       meetingEndTime={todayMeeting?.end || null}
       onManualEndTimeChange={setManualEndTime}
+      meetingStart={meetingStart}
+      onMeetingStartChange={setMeetingStart}
       fiveMinuteWarningEnabled={fiveMinuteWarningEnabled}
       perQuestion={isTimerRunning && adjustedFinalTimes.perQuestion !== undefined ? adjustedFinalTimes.perQuestion : plannedPerQuestion}
       plannedPerQuestion={plannedPerQuestion}
@@ -1388,21 +1388,8 @@ export default function HomePage() {
               const targetPreview = manualEndTime || todayMeeting?.end || null;
               const endPreview = targetPreview && targetPreview < fullEndPreview ? targetPreview : fullEndPreview;
               const durationPreview = Math.min(totalDuration, Math.max(0, Math.round((endPreview.getTime() - Date.now()) / 60000)));
-              const openEdit = () => {
-                setInitialEditHours(endPreview.getHours().toString().padStart(2, '0'));
-                setInitialEditMinutes(endPreview.getMinutes().toString().padStart(2, '0'));
-                setIsEditingInitialEndTime(true);
-              };
-              const saveEdit = () => {
-                const hours = parseInt(initialEditHours) || 0;
-                const minutes = parseInt(initialEditMinutes) || 0;
-                if (hours >= 0 && hours <= 23 && minutes >= 0 && minutes <= 59) {
-                  const newEndTime = new Date();
-                  newEndTime.setHours(hours, minutes, 0, 0);
-                  setManualEndTime(newEndTime);
-                  setIsEditingInitialEndTime(false);
-                }
-              };
+              // Hora de fin sin cambios a mano: la de la reunión si toca, si no ahora + duración
+              const autoEnd = todayMeeting?.end && todayMeeting.end < fullEndPreview ? todayMeeting.end : fullEndPreview;
               return (
                 <div className="rounded-2xl bg-zinc-900 text-white p-4 shadow-xl border border-zinc-800" data-testid="start-plan-card">
                   <p className="text-[11px] font-bold tracking-[0.2em] text-zinc-400 uppercase">
@@ -1420,54 +1407,16 @@ export default function HomePage() {
                     </div>
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{t("ends")}</p>
-                      {isEditingInitialEndTime ? (
-                        <div className="flex items-center justify-center gap-1">
-                          <input
-                            type="text" inputMode="numeric"
-                            value={initialEditHours}
-                            onChange={(e) => setInitialEditHours(e.target.value.replace(/\D/g, '').slice(0, 2))}
-                            className="w-11 h-10 text-center bg-zinc-800 border-2 border-yellow-500/60 rounded-lg text-yellow-300 text-xl font-black focus:outline-none focus:border-yellow-400"
-                            placeholder="HH" maxLength={2} autoFocus
-                          />
-                          <span className="text-yellow-400 text-xl font-black">:</span>
-                          <input
-                            type="text" inputMode="numeric"
-                            value={initialEditMinutes}
-                            onChange={(e) => setInitialEditMinutes(e.target.value.replace(/\D/g, '').slice(0, 2))}
-                            className="w-11 h-10 text-center bg-zinc-800 border-2 border-yellow-500/60 rounded-lg text-yellow-300 text-xl font-black focus:outline-none focus:border-yellow-400"
-                            placeholder="MM" maxLength={2}
-                          />
-                        </div>
-                      ) : (
-                        <button onClick={openEdit} className="text-2xl sm:text-3xl font-black tabular-nums text-yellow-400 hover:text-yellow-300" title={t("changeEndTime")} data-testid="start-end-time">
-                          {hhmm(endPreview)}
-                        </button>
-                      )}
+                      <p className="text-2xl sm:text-3xl font-black tabular-nums text-yellow-400" data-testid="start-end-time">{hhmm(endPreview)}</p>
                     </div>
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{t("duration")}</p>
                       <p className="text-2xl sm:text-3xl font-black tabular-nums text-orange-400">{durationPreview}<span className="text-sm ml-0.5">min</span></p>
                     </div>
                   </div>
-                  <div className="mt-3 flex flex-wrap justify-center gap-2">
-                    {isEditingInitialEndTime ? (
-                      <>
-                        <button onClick={saveEdit} className="inline-flex items-center gap-1.5 rounded-xl px-4 h-9 bg-emerald-600 hover:bg-emerald-500 text-sm font-bold">
-                          <Check className="w-4 h-4" /> {t("save")}
-                        </button>
-                        <button onClick={() => setIsEditingInitialEndTime(false)} className="inline-flex items-center gap-1.5 rounded-xl px-4 h-9 bg-zinc-700 hover:bg-zinc-600 text-sm font-bold">
-                          <X className="w-4 h-4" /> {t("cancel")}
-                        </button>
-                      </>
-                    ) : manualEndTime ? (
-                      <button onClick={() => setManualEndTime(null)} className="inline-flex items-center gap-1.5 rounded-xl px-4 h-9 bg-zinc-800 hover:bg-zinc-700 text-sm font-semibold text-cyan-300">
-                        <RotateCcw className="w-4 h-4" /> {t("autoTime")}
-                      </button>
-                    ) : (
-                      <button onClick={openEdit} className="inline-flex items-center gap-1.5 rounded-xl px-4 h-9 bg-zinc-800 hover:bg-zinc-700 text-sm font-semibold text-zinc-200">
-                        <Pencil className="w-4 h-4 text-yellow-400" /> {t("changeEndTime")}
-                      </button>
-                    )}
+                  <div className="mt-3">
+                    <EndEarly autoEnd={autoEnd} manualEndTime={manualEndTime} onManualEndTimeChange={setManualEndTime}
+                      meetingStart={meetingStart} onMeetingStartChange={setMeetingStart} />
                   </div>
                 </div>
               );
