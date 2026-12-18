@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Timer, Check, X, RotateCcw, CalendarClock } from "lucide-react";
+import { Megaphone, Check, X, RotateCcw, CalendarClock } from "lucide-react";
 import { t } from "@/i18n";
 
 /**
@@ -80,13 +80,16 @@ export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange
   }
   if (open === "menu") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-2" data-testid="end-early-menu">
+      <div className="space-y-1.5" data-testid="end-early-menu">
+      <p className="text-xs text-zinc-400 text-center">{t("endEarlyAsk")}</p>
+      <div className="flex flex-wrap items-center justify-center gap-2">
         <button onClick={() => earlier(2)} className={`${chip} bg-zinc-800 hover:bg-zinc-700`} data-testid="end-early-2">{t("minEarlier", { n: 2 })}</button>
         <button onClick={() => earlier(5)} className={`${chip} bg-zinc-800 hover:bg-zinc-700`} data-testid="end-early-5">{t("minEarlier", { n: 5 })}</button>
         <button onClick={() => { setVal([pad(autoEnd.getHours()), pad(autoEnd.getMinutes())]); setOpen("custom"); }} className={`${chip} bg-zinc-800 hover:bg-zinc-700`} data-testid="end-early-other">{t("otherTime")}</button>
         <button onClick={() => setOpen("")} className="inline-flex items-center justify-center rounded-xl w-9 h-9 bg-zinc-700 hover:bg-zinc-600" aria-label={t("cancel")}>
           <X className="w-4 h-4" />
         </button>
+      </div>
       </div>
     );
   }
@@ -98,7 +101,7 @@ export default function EndEarly({ autoEnd, manualEndTime, onManualEndTimeChange
         </button>
       )}
       <button onClick={() => setOpen("menu")} className={`${chip} bg-zinc-800 hover:bg-zinc-700 text-zinc-200`} data-testid="end-early-btn">
-        <Timer className="w-4 h-4 text-yellow-400" /> {t("endEarly")}
+        <Megaphone className="w-4 h-4 text-yellow-400" /> {t("endEarly")}
       </button>
     </div>
   );
