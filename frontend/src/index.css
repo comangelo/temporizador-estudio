@@ -832,6 +832,33 @@ html[data-mode="dark"] .plan-tile { background: rgb(255 255 255 / .08); }
 /* Recuadro en aviso (quedan menos de 5 min o se ha pasado la hora) */
 .plan-tile-alert, html[data-mode="dark"] .plan-tile-alert { background: rgb(220 38 38 / .85); }
 
+/* Nada debe ensanchar la página (en pantalla dividida aparecía una franja vacía a la derecha) */
+body { overflow-x: clip; }
+
+/* Tarjeta «Artículo de esta semana» en columna estrecha */
+@media (max-width: 359px) {
+  html .jw-card { padding: 14px; }
+  html .jw-card > * + * { margin-top: 12px; }
+  html .jw-card-icon { width: 34px; height: 34px; border-radius: 10px; }
+}
+
+/* Barra de pestañas en columna estrecha: nombres más pequeños, que se lean enteros */
+@media (max-width: 300px) {
+  html .app-tab { min-width: 0; }
+  html .app-tab-label { font-size: 10.5px !important; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+  html[data-ui="android"] .app-tab-icon { width: 48px !important; }
+}
+/* Muy estrecha (≈ 1/3 de pantalla): titular y cifras algo menores */
+@media (max-width: 260px) {
+  html .plan-card { padding: 12px; }
+  html .plan-card-head { font-size: 17.5px; letter-spacing: -0.01em; }
+  html .plan-card .plan-tiles { gap: 4px; }
+  html .plan-card .plan-tile { padding: 4px 2px 5px; }
+  html .plan-card .plan-tile > p:first-child { font-size: 8.5px; letter-spacing: 0.02em; }
+  html .plan-card .plan-tile > p:last-child { font-size: 16px; }
+  html .jw-card { padding: 12px; }
+}
+
 /* ===== Tarjetas «Plan de hoy» y temporizador en pantalla dividida o ventana pequeña ===== */
 /* Poca altura (pantalla dividida, ventana flotante): todo más compacto para que quepa entero */
 @media (max-height: 640px) {
