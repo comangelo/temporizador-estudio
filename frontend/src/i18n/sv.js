@@ -414,6 +414,8 @@ const d = {
   hideTexts: "Dölj texterna",
   showAllTexts: "Visa alla texter",
   previous: "Föregående",
+  backTo: "Tillbaka till {label}",
+  backDone: "Tillbaka på {label}: tiden fortsätter",
   errInvalidPdf: "Välj en giltig PDF-fil",
   errProcessPdf: "Fel när PDF:en bearbetades",
   generatingImage: "Skapar bild …",

@@ -890,3 +890,16 @@ body { overflow-x: clip; }
   html .plan-card [data-testid="end-early"] > * { grid-column: auto; }
   html .plan-card [data-testid="end-early"] button { width: 100%; justify-content: center; white-space: nowrap; }
 }
+
+/* ===== Volver al tramo anterior (botón ↶ de la barra de arriba del modo presentación) ===== */
+.pm-back-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; min-width: 230px; display: flex; flex-direction: column; gap: 4px; padding: 6px;
+  background: #18181b; color: #fff; border: 1px solid #3f3f46; border-radius: 16px; box-shadow: 0 16px 40px rgb(0 0 0 / .45);
+  text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; line-height: 1.2; animation: pm-back-in .16s ease-out; }
+.pm-back-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 12px; text-align: left; color: #fff; white-space: nowrap; }
+.pm-back-menu .pm-back-go { background: rgb(255 255 255 / .1); }
+.pm-back-menu .pm-back-go svg { width: 18px; height: 18px; color: #fbbf24; }
+.pm-back-menu .pm-back-cancel { justify-content: center; color: #a1a1aa; font-weight: 500; }
+@keyframes pm-back-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* En ventanas pequeñas caben cinco iconos arriba */
+html .pm-fit-mini .pm-ring-icon, html .pm-fit-split .pm-ring-icon { width: 36px; height: 36px; }
+html .pm-fit-mini .pm-ring-icon svg, html .pm-fit-split .pm-ring-icon svg { width: 20px; height: 20px; }

@@ -414,6 +414,8 @@ const d = {
   hideTexts: "Teksten verbergen",
   showAllTexts: "Alle teksten tonen",
   previous: "Vorige",
+  backTo: "Terug naar {label}",
+  backDone: "Terug bij {label}: de tijd loopt door",
   errInvalidPdf: "Kies een geldig pdf-bestand",
   errProcessPdf: "Fout bij het verwerken van de pdf",
   generatingImage: "Afbeelding maken…",

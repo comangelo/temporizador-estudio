@@ -304,6 +304,8 @@ const d = {
   hideTexts: "本文を隠す",
   showAllTexts: "すべての本文を表示",
   previous: "前へ",
+  backTo: "{label}に戻る",
+  backDone: "{label}に戻りました（時間は続いています）",
   errInvalidPdf: "有効な PDF ファイルを選んでください",
   errProcessPdf: "PDF の処理中にエラーが起きました",
   generatingImage: "画像を作成しています…",

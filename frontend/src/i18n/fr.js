@@ -414,6 +414,8 @@ const d = {
   hideTexts: "Masquer les textes",
   showAllTexts: "Afficher tous les textes",
   previous: "Précédent",
+  backTo: "Revenir à {label}",
+  backDone: "Retour à {label} : son temps continue",
   errInvalidPdf: "Veuillez choisir un fichier PDF valide",
   errProcessPdf: "Erreur lors du traitement du PDF",
   generatingImage: "Création de l’image…",

@@ -414,6 +414,8 @@ const es = {
   hideTexts: "Ocultar textos",
   showAllTexts: "Ver todos los textos",
   previous: "Anterior",
+  backTo: "Volver a {label}",
+  backDone: "De vuelta en {label}: su tiempo sigue contando",
   errInvalidPdf: "Por favor, selecciona un archivo PDF válido",
   errProcessPdf: "Error al procesar el PDF",
   generatingImage: "Generando imagen…",

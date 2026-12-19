@@ -414,6 +414,8 @@ const d = {
   hideTexts: "Hide texts",
   showAllTexts: "Show all texts",
   previous: "Previous",
+  backTo: "Back to {label}",
+  backDone: "Back on {label}: its time keeps running",
   errInvalidPdf: "Please choose a valid PDF file",
   errProcessPdf: "Error processing the PDF",
   generatingImage: "Creating image…",

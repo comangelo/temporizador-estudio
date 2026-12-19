@@ -10,6 +10,7 @@ import {
   FileText,
   Maximize,
   RotateCcw,
+  Undo2,
   ChevronLeft,
   ChevronRight,
   AlertCircle,
@@ -326,6 +327,10 @@ export default function HomePage() {
   const [commentStats, setCommentStats] = useState({ paragraphs: {}, review: {} });
   // Segundos transcurridos en el tramo actual (párrafo, pregunta de repaso, etc.)
   const [segmentTimer, setSegmentTimer] = useState({ key: '', elapsed: 0 });
+  // Pila para deshacer «Siguiente» (cada entrada es el estado justo antes de avanzar)
+  const undoStackRef = useRef([]);
+  const lastAdvanceRef = useRef(0);
+  const [undoDepth, setUndoDepth] = useState(0);
   
   // State for editing end time on initial screen (before PDF upload)
 
@@ -651,12 +656,6 @@ export default function HomePage() {
   }, [isPresentationMode]);
 
   // Paragraph navigation (avanzar: goToNextGroup)
-  const goToPreviousParagraph = useCallback(() => {
-    if (currentManualParagraph <= 0) return;
-    const prevIndex = currentManualParagraph - 1;
-    setCurrentManualParagraph(prevIndex);
-    toast.info(`Volviendo al Párrafo ${prevIndex + 1}`);
-  }, [currentManualParagraph]);
 
   // Check for low question time alert
   useEffect(() => {
@@ -1165,21 +1164,120 @@ export default function HomePage() {
     finalsCount: analysisResult.final_questions?.length || 0,
     currentReviewQuestion,
   }) : null;
+  const studyLive = !!(startTime && studyPhase !== 'finished');
+  useEffect(() => {
+    if (!studyLive) { undoStackRef.current = []; setUndoDepth(0); }
+  }, [studyLive]);
+  // ===== Deshacer «Siguiente» / volver al tramo anterior =====
+  // Volver atrás es «como si nunca se hubiera pulsado Siguiente»: se restaura el tramo
+  // anterior con su cronómetro, y los segundos pasados por error (y los comentarios
+  // marcados en ellos) se le devuelven. La hora de fin no se toca nunca.
+  const segmentLabel = (phase, groupFirst, reviewQ) => {
+    if (phase === 'intro') return t('introduction');
+    if (phase === 'review') return t('reviewQuestionN', { n: reviewQ + 1 });
+    if (phase === 'paragraphs') {
+      const g = groupedParagraphs.find((x) => x.indices.includes(groupFirst));
+      const nums = g ? g.paragraphs.map((p) => p.number) : [analysisResult?.paragraphs?.[groupFirst]?.number ?? groupFirst + 1];
+      return nums.length > 1 ? t('paragraphsN', { n: nums.join(', ') }) : t('paragraphN', { n: nums[0] });
+    }
+    return '';
+  };
+  const snapshotStudy = () => {
+    const log = studyLogRef.current;
+    return {
+      elapsedAt: elapsedTime,
+      flags: { isInIntroductionMode, isInReviewMode, isInClosingWordsMode, presentationPhase },
+      currentManualParagraph, paragraphStartTime, paragraphStartTimes, paragraphStats,
+      currentReviewQuestion, reviewQuestionStartTime, introductionStartTime, closingWordsStartTime, conclusionTarget,
+      log: { ...log, open: log.open ? { ...log.open } : null, done: [...log.done] },
+      segmentKey, segmentElapsed, commentStats,
+      phase: studyPhase, groupFirst: currentGroupFirst, reviewQ: currentReviewQuestion,
+      label: segmentLabel(studyPhase, currentGroupFirst, currentReviewQuestion),
+    };
+  };
+  const pushUndo = () => {
+    const snap = snapshotStudy();
+    undoStackRef.current.push(snap);
+    setUndoDepth(undoStackRef.current.length);
+  };
+  // Un doble toque accidental no debe saltar dos tramos
+  const tooSoon = () => {
+    const now = Date.now();
+    if (now - lastAdvanceRef.current < 1500) return true;
+    lastAdvanceRef.current = now;
+    return false;
+  };
+  const withUndo = (fn) => (...args) => {
+    if (tooSoon()) return;
+    if (!studyLive || studyPhase === 'conclusion') { fn(...args); return; }
+    pushUndo();
+    fn(...args);
+  };
+  const goBack = () => {
+    const snap = undoStackRef.current.pop();
+    setUndoDepth(undoStackRef.current.length);
+    if (!snap || !studyLive) return;
+    const added = Math.max(0, elapsedTime - snap.elapsedAt);
+    const sum = (cs) => [...Object.values(cs.paragraphs), ...Object.values(cs.review)].reduce((a, b) => a + b, 0);
+    const newComments = Math.max(0, sum(commentStats) - sum(snap.commentStats));
+    let cs = snap.commentStats;
+    if (newComments > 0 && snap.phase === 'paragraphs') {
+      cs = { ...cs, paragraphs: { ...cs.paragraphs, [snap.groupFirst]: (cs.paragraphs[snap.groupFirst] || 0) + newComments } };
+    } else if (newComments > 0 && snap.phase === 'review') {
+      cs = { ...cs, review: { ...cs.review, [snap.reviewQ]: (cs.review[snap.reviewQ] || 0) + newComments } };
+    }
+    studyLogRef.current = snap.log;
+    setIsInIntroductionMode(snap.flags.isInIntroductionMode);
+    setIsInReviewMode(snap.flags.isInReviewMode);
+    setIsInClosingWordsMode(snap.flags.isInClosingWordsMode);
+    setPresentationPhase(snap.flags.presentationPhase);
+    setCurrentManualParagraph(snap.currentManualParagraph);
+    setParagraphStartTime(snap.paragraphStartTime);
+    setParagraphStartTimes(snap.paragraphStartTimes);
+    setParagraphStats(snap.paragraphStats);
+    setCurrentReviewQuestion(snap.currentReviewQuestion);
+    setPresentationReviewQuestion(snap.currentReviewQuestion);
+    setReviewQuestionStartTime(snap.reviewQuestionStartTime);
+    setIntroductionStartTime(snap.introductionStartTime);
+    setClosingWordsStartTime(snap.closingWordsStartTime);
+    setConclusionTarget(snap.conclusionTarget);
+    setCommentStats(cs);
+    segmentKeyRef.current = snap.segmentKey;
+    setSegmentTimer({ key: snap.segmentKey, elapsed: snap.segmentElapsed + added });
+    lastAdvanceRef.current = 0;
+    toast.info(t('backDone', { label: snap.label }));
+  };
+  const backLabel = undoDepth > 0 ? undoStackRef.current[undoStackRef.current.length - 1]?.label : null;
+  const canGoBack = studyLive && undoDepth > 0;
+
+  const advFirstParagraph = withUndo(goToFirstParagraph);
+  const advNextGroup = withUndo(goToNextGroup);
+  const advReview = withUndo(startReviewMode);
+  const advNextReview = withUndo(goToNextReviewQuestion);
+  const advClosing = withUndo(startClosingWordsMode);
+  const advFinish = (...a) => { if (!tooSoon()) finishStudy(...a); };
+  const advJump = (i) => {
+    if (startTime && (studyPhase === 'intro' || studyPhase === 'paragraphs')) pushUndo();
+    startFromParagraph(i);
+  };
+
   const handleNextStep = () => {
     switch (nextStep?.action) {
       case 'start': startIntroductionMode(); if (appMode) setAutoPresent(true); break;
-      case 'firstParagraph': goToFirstParagraph(); break;
-      case 'nextGroup': goToNextGroup(); break;
-      case 'review': startReviewMode(); break;
-      case 'nextReview': goToNextReviewQuestion(); break;
-      case 'closing': startClosingWordsMode(); break;
-      case 'finish': finishStudy(); break;
+      case 'firstParagraph': advFirstParagraph(); break;
+      case 'nextGroup': advNextGroup(); break;
+      case 'review': advReview(); break;
+      case 'nextReview': advNextReview(); break;
+      case 'closing': advClosing(); break;
+      case 'finish': advFinish(); break;
       default: break;
     }
   };
   const showActionBar = !!analysisResult && !isPresentationMode && !isDesktop && !!nextStep && (!appMode || appTab === 'study');
   // La barra de pestañas se esconde durante el estudio para no distraer (como las apps de cronómetro)
-  const tabBarVisible = appMode && !isPresentationMode && !(startTime && studyPhase !== 'finished');
+  const tabBarVisible = appMode && !isPresentationMode && !studyLive;
+  // Durante el estudio (app) no hay pestañas: los Ajustes se abren como panel desde la barra de arriba
+  const settingsAsPanel = appMode && (studyLive || isPresentationMode);
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${darkMode ? currentTheme?.bg || 'bg-zinc-900' : 'bg-stone-50'}`}>
@@ -1200,6 +1298,9 @@ export default function HomePage() {
           onBack={appTab === 'history' && historyReportId ? () => window.history.back() : undefined}
           actions={appTab === 'study' && analysisResult ? (
             <>
+              {settingsAsPanel && (
+                <AppIconButton icon={Settings} label={t('settings')} onClick={() => setSettingsOpen(true)} testid="app-settings-btn" />
+              )}
               <AppIconButton icon={Maximize} label={t('presentation')} onClick={enterPresentationMode} testid="presentation-mode-btn" />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -1208,6 +1309,11 @@ export default function HomePage() {
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className={`rounded-xl min-w-[200px] ${darkMode ? 'bg-zinc-800 border-zinc-700' : ''}`}>
+                  {canGoBack && (
+                    <DropdownMenuItem onClick={goBack} data-testid="menu-go-back" className={`cursor-pointer py-2.5 font-semibold ${darkMode ? 'text-zinc-100 focus:bg-zinc-700' : ''}`}>
+                      <Undo2 className="w-4 h-4 mr-2" />{t('backTo', { label: backLabel })}
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem onClick={exportToImage} data-testid="export-image-btn" className={`cursor-pointer py-2.5 ${darkMode ? 'text-zinc-100 focus:bg-zinc-700' : ''}`}>
                     <FileImage className="w-4 h-4 mr-2" />{t("exportImage")}
                   </DropdownMenuItem>
@@ -1664,7 +1770,7 @@ export default function HomePage() {
                   </div>
                   {isTimerRunning && !isInIntroductionMode && (
                     <div className="flex items-center justify-center gap-2 mt-2">
-                      <Button size="sm" variant="outline" onClick={goToPreviousParagraph} disabled={currentManualParagraph <= 0} className={`text-xs rounded-full ${darkMode ? 'border-zinc-600 bg-zinc-800 text-zinc-100 hover:bg-zinc-700 hover:text-white' : ''}`} data-testid="prev-paragraph-btn-2">
+                      <Button size="sm" variant="outline" onClick={goBack} disabled={!canGoBack} title={backLabel ? t('backTo', { label: backLabel }) : undefined} className={`text-xs rounded-full ${darkMode ? 'border-zinc-600 bg-zinc-800 text-zinc-100 hover:bg-zinc-700 hover:text-white' : ''}`} data-testid="prev-paragraph-btn-2">
                         <ChevronLeft className="w-3 h-3 mr-1" />
                         {t('previous')}
                       </Button>
@@ -1699,7 +1805,7 @@ export default function HomePage() {
                         index={firstIndex}
                         startTime={startTime}
                         paragraphTimes={getAdjustedParagraphTimes(firstIndex, lastIndex)}
-                        onStartFromHere={() => startFromParagraph(firstIndex)}
+                        onStartFromHere={() => advJump(firstIndex)}
                         isTimerRunning={isTimerRunning && !isInIntroductionMode}
                         isCurrentParagraph={isCurrentGroup}
                         segmentElapsed={isCurrentGroup ? segmentElapsed : undefined}
@@ -1808,10 +1914,10 @@ export default function HomePage() {
       )}
 
       <PtVariantDialog darkMode={darkMode} />
-      {(!appMode || appTab === 'settings') && (
-      <div className={appMode ? 'app-main' : undefined} style={appMode ? { paddingBottom: 'calc(var(--app-tabbar-h) + env(safe-area-inset-bottom) + 24px)' } : undefined}>
+      {(!appMode || appTab === 'settings' || settingsAsPanel) && (
+      <div className={appMode && !settingsAsPanel ? 'app-main' : undefined} style={appMode && !settingsAsPanel ? { paddingBottom: 'calc(var(--app-tabbar-h) + env(safe-area-inset-bottom) + 24px)' } : undefined}>
       <SettingsSheet
-        inline={appMode}
+        inline={appMode && !settingsAsPanel}
         open={settingsOpen}
         onOpenChange={setSettingsOpen}
         tab={settingsTab}
@@ -1880,6 +1986,7 @@ export default function HomePage() {
           isTimerRunning={isTimerRunning}
           onToggleTimer={toggleTimer}
           onExit={exitPresentationMode}
+          onOpenSettings={() => setSettingsOpen(true)}
           phase={studyPhase}
           currentParagraphGroup={currentParagraphGroup}
           groupedParagraphs={groupedParagraphs}
@@ -1895,12 +2002,15 @@ export default function HomePage() {
           onAddComment={handleAddComment}
           fiveMinuteWarningEnabled={fiveMinuteWarningEnabled}
           onStartStudy={startIntroductionMode}
-          onGoToFirstParagraph={goToFirstParagraph}
-          onGoToNextGroup={goToNextGroup}
-          onStartReview={startReviewMode}
-          onNextReviewQuestion={goToNextReviewQuestion}
-          onStartClosingWords={startClosingWordsMode}
-          onFinishStudy={finishStudy}
+          onGoToFirstParagraph={advFirstParagraph}
+          onGoToNextGroup={advNextGroup}
+          onStartReview={advReview}
+          onNextReviewQuestion={advNextReview}
+          onStartClosingWords={advClosing}
+          onFinishStudy={advFinish}
+          canGoBack={canGoBack}
+          backLabel={backLabel}
+          onGoBack={goBack}
           onOpenReport={lastReportId ? () => openReport(lastReportId) : undefined}
           urgency={nextUrgency}
           startTime={startTime}

@@ -414,6 +414,8 @@ const eu = {
   hideTexts: "Ezkutatu testuak",
   showAllTexts: "Ikusi testu guztiak",
   previous: "Aurrekoa",
+  backTo: "Itzuli hona: {label}",
+  backDone: "Berriro {label}: bere denborak aurrera darrai",
   errInvalidPdf: "Mesedez, aukeratu baliozko PDF fitxategi bat",
   errProcessPdf: "Errorea PDFa prozesatzean",
   generatingImage: "Irudia sortzen…",

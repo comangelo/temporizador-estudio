@@ -425,6 +425,8 @@ const d = {
   hideTexts: "Ascunde textele",
   showAllTexts: "Arată toate textele",
   previous: "Anterior",
+  backTo: "Înapoi la {label}",
+  backDone: "Din nou la {label}: timpul continuă",
   errInvalidPdf: "Alege un fișier PDF valid",
   errProcessPdf: "Eroare la procesarea PDF-ului",
   generatingImage: "Se creează imaginea…",

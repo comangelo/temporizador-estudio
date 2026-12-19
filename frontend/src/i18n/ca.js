@@ -414,6 +414,8 @@ const ca = {
   hideTexts: "Amagar els textos",
   showAllTexts: "Veure tots els textos",
   previous: "Anterior",
+  backTo: "Tornar a {label}",
+  backDone: "De nou a {label}: el seu temps continua comptant",
   errInvalidPdf: "Si us plau, tria un fitxer PDF vàlid",
   errProcessPdf: "Error en processar el PDF",
   generatingImage: "Generant la imatge…",
