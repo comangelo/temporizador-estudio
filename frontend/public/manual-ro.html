@@ -134,11 +134,11 @@
     <figure><img width="824" height="1720" src="manual/ro/05-resumen.webp" alt="Rezumatul articolului" loading="lazy"><figcaption>Rezumatul articolului.</figcaption></figure>
   </div>
   <ol class="callouts">
-    <li><strong>Ora de încheiere:</strong> ora la care se termină studiul.</li>
-    <li><strong>„Schimbă ora de încheiere”:</strong> folosește-o când <strong>cuvântarea publică se termină mai târziu</strong> (vezi caseta de mai jos).</li>
+    <li><strong>Planul de azi:</strong> cât mai e până la început (de exemplu, „Începe în 12 min”), ora întrunirii și a studiului, și căsuțele <strong>Acum</strong>, <strong>Se termină</strong> și <strong>Durată</strong>. Are culoarea temei pe care ai ales-o.</li>
+    <li><strong>„Anunțuri la sfârșit”:</strong> dacă la sfârșitul întrunirii sunt anunțuri, studiul se poate termina <strong>cu 2 sau 5 minute mai devreme</strong> ori la altă oră. „Oră automată” anulează schimbarea. Butonul este și pe cardul cronometrului în timpul studiului.</li>
+    <li><strong>„Vizita SC”:</strong> activează săptămâna vizitei supraveghetorului de circumscripție (secțiunea 13).</li>
   </ol>
-  <div class="note" data-endtime><p><strong>Când schimbi ora de încheiere?</strong> Întrunirea durează 1 oră și 45 de minute: cântare și rugăciune (5 min), cuvântarea publică (30 min), cântare (5 min), <strong>studiul Turnului de veghe (60 min)</strong> și cântarea și rugăciunea de încheiere (5 min).</p><p style="margin-top:8px">Dacă <strong>cuvântarea se termină mai târziu</strong>, acele minute se scad din studiul Turnului de veghe. Înainte să începi studiul, apasă „Schimbă ora de încheiere” și scrie ora la care trebuie să se termine studiul pentru ca întrunirea să se încheie la timp (cu 5 minute înainte de final, pentru cântare și rugăciune). Totul se recalculează ca să termini la ora aceea.</p><p style="margin-top:8px">Dacă cuvântarea se termină la timp sau mai devreme, <strong>nu schimba nimic</strong>: studiul durează cele 60 de minute, iar întrunirea se poate încheia puțin mai devreme, dar <strong>niciodată mai târziu</strong>. De aceea, aplicația nu prelungește niciodată studiul peste timpul setat.</p></div>
-  <div class="note" data-meeting><p><strong>Și mai bine: introdu ora de începere a întrunirii publice.</strong> În Setări → Timp, scrie o singură dată la ce oră începe întrunirea (de exemplu, 10:00). Aplicația calculează singură la ce oră trebuie să se încheie studiul: 10:40–11:40 sau 10:40–11:10 în timpul vizitei supraveghetorului de circumscripție. Dacă discursul se prelungește, studiul se scurtează singur și nu mai trebuie să atingi „Schimbă ora de încheiere”. Dacă nu o introduci, nu se întâmplă nimic: studiul durează cât este setat (60 de minute) din momentul în care atingi „Începe studiul” și poți folosi în continuare „Schimbă ora de încheiere”.</p></div>
+  <div class="note" data-meeting><p><strong>Ora de final este automată.</strong> Întrunirea durează 1 oră și 45 de minute: cântare și rugăciune (5 min), cuvântare publică (30 min), cântare (5 min), <strong>Studiul Turnului de veghe (60 min)</strong> și cântarea și rugăciunea de încheiere (5 min). Scrie o singură dată ora de început a întrunirii, în Setări → Timp sau cu butonul „Ora de început a întrunirii” de pe acest card (de exemplu, 10:00). Studiul începe după 40 de minute și se termină cel târziu la 11:40 (la 11:10 în vizita supraveghetorului de circumscripție). Dacă se prelungește cuvântarea, studiul se scurtează singur. Dacă nu pui ora, studiul durează cât ai setat (60 de minute) din momentul în care atingi „Începe studiul”. Aplicația <strong>nu prelungește niciodată</strong> studiul.</p></div>
   <p>Dedesubt, <strong>rezumatul articolului</strong> arată:</p>
   <ul>
     <li><strong>titlul și săptămâna</strong>;</li>
@@ -253,6 +253,12 @@
   <p>În <strong>modul prezentare</strong> butonul devine <strong>alb cu litere roșii</strong>, ca să se vadă bine pe orice culoare de fundal.</p>
   <div class="note"><p>Dacă nu vrei asta, dezactiveaz-o din <strong>Setări → Alerte → „Butonul „Următorul” roșu”</strong>.</p></div>
   <!-- /next-btn -->
+  <!-- deshacer -->
+  <h3>Ai atins „Următorul” din greșeală?</h3>
+  <p>După ce atingi <strong>Următorul</strong>, timp de <strong>10 secunde</strong> apare deasupra butoanelor pastila <strong>„↶ Anulează · înapoi la Paragraful 4”</strong>. Atinge-o și revii la partea anterioară ca și cum n-ai fi atins nimic: cronometrul ei continuă de unde rămăsese, cu secundele scurse, iar comentariile marcate în acest timp i se adaugă.</p>
+  <p>Dacă au trecut cele 10 secunde: în <strong>modul prezentare</strong>, atinge titlul părții (de exemplu, <strong>PARAGRAFUL 5 ⌄</strong>) și alege „Înapoi la Paragraful 4”. În afara modului prezentare, folosește meniul <span class="key">⋮</span> de sus sau butonul <strong>Anterior</strong> din lista de paragrafe.</p>
+  <div class="note"><p><strong>Ora de final nu se schimbă niciodată:</strong> timpul rămas se împarte din nou între ce a mai rămas. În plus, o atingere dublă rapidă pe „Următorul” nu sare peste două paragrafe.</p></div>
+  <!-- /deshacer -->
 </section>
 
 <!-- 9 -->
@@ -270,13 +276,20 @@
   <p><strong>Comentariu rezervat:</strong> dacă ai rezervat un comentariu pentru partea curentă, numele apare mare în chenarul colorat. Dacă este pentru partea următoare, îl vei vedea dedesubt ca <strong>„Apoi: …”</strong>, ca să nu-ți scape.</p>
   <div class="figs"><figure><img width="824" height="1720" src="manual/ro/12b-pres-reservado.webp" alt="" loading="lazy"><figcaption>Comentariu rezervat la paragraful 3.</figcaption></figure></div>
   <!-- /reservados-pm -->
-  <!-- barra --><p><strong>Bara studiului:</strong> aceeași bară din secțiunea 7 apare sub ore, în toate cele trei aspecte.</p><!-- /barra -->
+  <!-- barra --><p><strong>Bara studiului:</strong> aceeași bară din secțiunea 7 apare sub ore, în toate aspectele.</p><!-- /barra -->
   <p>Sus vezi la ce oră a <strong>început</strong> studiul, <strong>ora actuală</strong>, ora la care <strong>se termină</strong> și cât timp a <strong>rămas</strong>.</p>
-  <p>Există <strong>trei aranjamente</strong>. Le schimbi cu butonul <span class="key">▦</span> de sus sau din Setări → Ecran:</p>
+  <p>Există <strong>cinci aspecte</strong>. Se schimbă cu butonul <span class="key">▦</span> de sus sau în Setări → Ecran → „Aspectul modului prezentare”, unde fiecare se vede în miniatură:</p>
+  <ul>
+    <li><strong>Panou ordonat:</strong> fundal întunecat cu o căsuță colorată mare.</li>
+    <li><strong>Semafor:</strong> tot ecranul își schimbă culoarea.</li>
+    <li><strong>Bară:</strong> numărătoare inversă mare cu o bară de timp; la final, prelungirea apare hașurată.</li>
+    <li><strong>Inel:</strong> un inel care se închide, ca în aplicațiile de pe telefon.</li>
+    <li><strong>Nivel:</strong> ecranul se umple de culoare pe măsură ce trece timpul.</li>
+  </ul>
   <div class="figs">
     <figure><img width="824" height="1720" src="manual/ro/13-pres-semaforo.webp" alt="Aranjamentul Semafor" loading="lazy"><figcaption><strong>Semafor:</strong> tot ecranul își schimbă culoarea.</figcaption></figure>
-    <figure><img width="824" height="1720" src="manual/ro/14-pres-clasico.webp" alt="Aranjamentul Clasic" loading="lazy"><figcaption><strong>Clasic:</strong> cu numărătorul de comentarii.</figcaption></figure>
   </div>
+  <p>Cu butonul <span class="key">⚙</span> de sus poți deschide <strong>Setările fără să oprești studiul</strong>. Când le închizi, revii unde erai.</p>
   <p>La final, butonul mare arată <strong>„Încheie studiul”</strong> și apoi <strong>„Vezi raportul”</strong>.</p>
 </section>
 
@@ -296,7 +309,7 @@
 <!-- 11 -->
 <section id="ajustes">
   <h2><span class="n">11</span>Setări</h2>
-  <p>Atinge <span class="key">⚙</span> sus, în dreapta. Setările se păstrează pe dispozitivul tău și sunt împărțite în patru file:</p>
+  <p>Atinge <span class="key">⚙</span> sus, în dreapta. Setările se păstrează pe dispozitivul tău și sunt împărțite în patru file: În timpul studiului le poți deschide și cu <span class="key">⚙</span> din bara de sus sau din modul prezentare: se deschid deasupra, iar cronometrul continuă.</p>
   <div class="figs">
     <figure><img width="824" height="1720" src="manual/ro/03-ajustes-tiempo.webp" alt="Setări timp" loading="lazy"><figcaption>Timp</figcaption></figure>
     <figure><img width="824" height="1720" src="manual/ro/03-ajustes-lectura.webp" alt="Setări citire" loading="lazy"><figcaption>Citire</figcaption></figure>
@@ -310,7 +323,7 @@
     <tr><td><strong>Timp</strong></td><td>Durata studiului (până la 60 min). Durata <strong>introducerii</strong> și a <strong>încheierii</strong> (de la 30 s la 3 min). Vizita supraveghetorului de circumscripție.</td></tr>
     <tr><td><strong>Citire</strong></td><td><strong>Viteza de citire</strong> a cititorului: Lent (150), Normal (180) sau Rapid (210 cuvinte/min). <strong>Timp pe răspuns</strong> (de la 30 la 90 s; se folosește și pentru fiecare verset, imagine, notă sau idee importantă).</td></tr>
     <tr><td><strong>Alerte</strong></td><td>Sunet și vibrație (cu butoane pentru testare). Alertă de <strong>paragraf depășit</strong>, alertă <strong>„Mai sunt 5 minute”</strong> și până la două <strong>alerte înainte de recapitulare</strong>.<!-- snd --> <strong>Tipul sunetului</strong> și <strong>pictograma în bara telefonului</strong> (secțiunea 12).<!-- /snd --></td></tr>
-    <tr><td><strong>Ecran</strong></td><td><strong>Limba</strong>, <strong>tema</strong> luminoasă sau întunecată (cu șase variante întunecate: grafit, negru AMOLED, albastru de noapte, cald, verde de pădure și vânătă; și șase variante luminoase: alb, crem, albastru deschis, verde mentă, lavandă și gri perlat) și <strong>aspectul modului prezentare</strong>.<!-- barra --> <strong>Bara studiului</strong> (activată sau nu).<!-- /barra --></td></tr>
+    <tr><td><strong>Ecran</strong></td><td><strong>Limba</strong>, <strong>tema</strong> luminoasă sau întunecată (cu șase variante întunecate: grafit, negru AMOLED, albastru de noapte, cald, verde de pădure și vânătă; și nouă variante luminoase: alb, crem, albastru deschis, verde mentă, lavandă, gri perlat, grena, galben și verde măr, care se aleg atingând mostra) și <strong>aspectul modului prezentare</strong>, cu o miniatură a fiecăruia.<!-- barra --> <strong>Bara studiului</strong> (activată sau nu).<!-- /barra --></td></tr>
   </table>
   <p>Dacă schimbi viteza de citire sau timpul pe răspuns în timpul studiului, schimbarea se aplică la studiul următor.</p>
 </section>
@@ -406,6 +419,10 @@
   <dl class="faq">
     <dt>Pot să conduc citind paragrafele și întrebările din aplicație?</dt>
     <dd>Nu. Aplicația le afișează doar ca să calculeze timpii. Ca să conduci, folosește întotdeauna JW Library sau Turnul de veghe tipărit.</dd>
+    <!-- deshacer --><dt>Am atins „Următorul” din greșeală.</dt>
+    <dd>Atinge <strong>Anulează</strong> în următoarele 10 secunde. Mai târziu, atinge titlul părții în modul prezentare sau folosește meniul ⋮ și alege „Înapoi la…”. Revii la partea anterioară fără să-i pierzi timpul și fără să se schimbe ora de final.</dd>
+    <dt>Se poate folosi pe ecran împărțit sau într-o fereastră flotantă?</dt>
+    <dd>Da. Aplicația se adaptează: când e puțin spațiu, cardurile și butoanele devin mai compacte ca să încapă totul.</dd><!-- /deshacer -->
     <dt>De ce s-a descărcat Turnul de veghe în altă limbă?</dt>
     <dd>Revista se descarcă în limba aplicației. Schimbă limba cu butonul cu glob și atinge din nou „Descarcă revista de pe jw.org”.</dd>
     <dt>Spune că nu recunoaște formatul articolului.</dt>
@@ -417,7 +434,7 @@
     <dt>Am întârziat sau am început mai târziu. Ce fac?</dt>
     <dd>Deschide paragraful la care ați ajuns și atinge „Începe de aici”. Aplicația va împărți timpul rămas.</dd>
     <dt>Cuvântarea publică s-a terminat mai târziu.</dt>
-    <dd>Înainte de început, apasă „Schimbă ora de încheiere” și scrie ora la care trebuie să se termine studiul pentru ca întrunirea să se încheie la timp. Aplicația scurtează totul ca să termini la ora aceea. Această opțiune doar scurtează studiul: nu îl prelungește niciodată. Dacă ai introdus în Setări ora de începere a întrunirii publice, nu e nevoie: aplicația face asta singură.</dd>
+    <dd>Nu trebuie să faci nimic dacă ai pus ora de început a întrunirii (în Setări → Timp sau cu butonul „Ora de început a întrunirii” din planul de azi): studiul începe după 40 de minute și se termină la timp, deci se scurtează singur. Dacă n-ai pus-o, pune-o înainte de a începe studiul. Dacă la sfârșit sunt anunțuri, folosește „Anunțuri la sfârșit”.</dd>
     <dt>Alertele nu sună.</dt>
     <dd>Verifică în Setări → Alerte că sunt activate, atinge „Testează sunetul” și asigură-te că telefonul nu este pe silențios.</dd>
     <dt>Ce date păstrează aplicația?</dt>

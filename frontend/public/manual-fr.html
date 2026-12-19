@@ -134,11 +134,11 @@
     <figure><img width="824" height="1720" src="manual/fr/05-resumen.webp" alt="Résumé de l’article" loading="lazy"><figcaption>Le résumé de l’article.</figcaption></figure>
   </div>
   <ol class="callouts">
-    <li><strong>Heure de fin :</strong> l’heure à laquelle l’étude se termine.</li>
-    <li><strong>« Changer l’heure de fin » :</strong> à utiliser quand le <strong>discours public se termine en retard</strong> (voir l’encadré ci-dessous).</li>
+    <li><strong>Plan du jour :</strong> combien de temps avant le début (par exemple « Commence dans 12 min »), l’heure de la réunion et de l’étude, et les cases <strong>Maintenant</strong>, <strong>Fin</strong> et <strong>Durée</strong>. Elle prend la couleur du thème choisi.</li>
+    <li><strong>« Annonces à la fin » :</strong> s’il y a des annonces à la fin de la réunion, l’étude peut se terminer <strong>2 ou 5 minutes plus tôt</strong>, ou à une autre heure. « Heure automatique » annule le changement. Ce bouton se trouve aussi sur la carte du chronomètre pendant l’étude.</li>
+    <li><strong>« Visite R.C. » :</strong> active la semaine de la visite du responsable de circonscription (section 13).</li>
   </ol>
-  <div class="note" data-endtime><p><strong>Quand changer l’heure de fin ?</strong> La réunion dure 1 heure 45 : cantique et prière (5 min), discours public (30 min), cantique (5 min), <strong>étude de La Tour de Garde (60 min)</strong> et cantique et prière de fin (5 min).</p><p style="margin-top:8px">Si le <strong>discours se termine en retard</strong>, ces minutes sont prises sur l’étude de La Tour de Garde. Avant de commencer l’étude, appuie sur « Changer l’heure de fin » et indique l’heure à laquelle l’étude doit se terminer pour que la réunion finisse à l’heure (5 minutes avant la fin, pour le cantique et la prière). Tout est recalculé pour finir à cette heure-là.</p><p style="margin-top:8px">Si le discours se termine à l’heure ou en avance, <strong>ne change rien</strong> : l’étude dure ses 60 minutes et la réunion peut se terminer un peu plus tôt, mais <strong>jamais plus tard</strong>. C’est pourquoi l’application n’allonge jamais l’étude au-delà du temps réglé.</p></div>
-  <div class="note" data-meeting><p><strong>Encore mieux : indique l’heure de début de la réunion publique.</strong> Dans Réglages → Temps, saisis une seule fois l’heure de début de la réunion (par exemple 10:00). L’appli calcule seule l’heure à laquelle l’étude doit se terminer : 10:40–11:40, ou 10:40–11:10 pendant la visite du responsable de circonscription. Si le discours déborde, l’étude se raccourcit d’elle-même et tu n’as pas besoin de toucher « Changer l’heure de fin ». Si tu ne l’indiques pas, ce n’est pas grave : l’étude dure le temps réglé (60 minutes) à partir du moment où tu touches « Commencer l’étude », et tu peux toujours utiliser « Changer l’heure de fin ».</p></div>
+  <div class="note" data-meeting><p><strong>L’heure de fin est automatique.</strong> La réunion dure 1 heure 45 : cantique et prière (5 min), discours public (30 min), cantique (5 min), <strong>étude de La Tour de Garde (60 min)</strong> et cantique et prière de conclusion (5 min). Indique une seule fois l’heure de début de la réunion, dans Réglages → Temps ou avec le bouton « Heure de début de la réunion » de cette carte (par exemple 10:00). L’étude commence 40 minutes plus tard et se termine au plus tard à 11:40 (11:10 lors de la visite du responsable de circonscription). Si le discours déborde, l’étude se raccourcit d’elle-même. Sans cette heure, l’étude dure le temps réglé (60 minutes) à partir du moment où tu touches « Commencer l’étude ». L’application <strong>n’allonge jamais</strong> l’étude.</p></div>
   <p>En dessous, le <strong>résumé de l’article</strong> indique :</p>
   <ul>
     <li>le <strong>titre et la semaine</strong> ;</li>
@@ -253,6 +253,12 @@
   <p>En <strong>mode présentation</strong>, le bouton devient <strong>blanc avec des lettres rouges</strong>, pour bien se voir sur n’importe quelle couleur de fond.</p>
   <div class="note"><p>Si tu n’en veux pas, désactive-le dans <strong>Réglages → Alertes → « Bouton « Suivant » rouge »</strong>.</p></div>
   <!-- /next-btn -->
+  <!-- deshacer -->
+  <h3>Tu as touché « Suivant » par erreur ?</h3>
+  <p>Après avoir touché <strong>Suivant</strong>, pendant <strong>10 secondes</strong>, la pastille <strong>« ↶ Annuler · revenir à Paragraphe 4 »</strong> apparaît au-dessus des boutons. Touche-la et tu reviens à la partie précédente comme si tu n’avais rien touché : son chronomètre reprend là où il en était, avec les secondes écoulées, et les commentaires notés pendant ce temps lui sont ajoutés.</p>
+  <p>Si les 10 secondes sont passées : en <strong>mode présentation</strong>, touche le titre de la partie (par exemple <strong>PARAGRAPHE 5 ⌄</strong>) et choisis « Revenir à Paragraphe 4 ». Hors du mode présentation, utilise le menu <span class="key">⋮</span> en haut ou le bouton <strong>Précédent</strong> de la liste des paragraphes.</p>
+  <div class="note"><p><strong>L’heure de fin ne change jamais :</strong> le temps restant est de nouveau réparti entre ce qui reste. De plus, un double appui rapide sur « Suivant » ne saute pas deux paragraphes.</p></div>
+  <!-- /deshacer -->
 </section>
 
 <!-- 9 -->
@@ -270,13 +276,20 @@
   <p><strong>Commentaire réservé :</strong> si tu as réservé un commentaire pour la partie en cours, le nom s’affiche en grand dans l’encadré de couleur. S’il est pour la partie suivante, tu le vois dessous sous la forme <strong>« Ensuite : … »</strong>, pour ne pas l’oublier.</p>
   <div class="figs"><figure><img width="824" height="1720" src="manual/fr/12b-pres-reservado.webp" alt="" loading="lazy"><figcaption>Commentaire réservé au paragraphe 3.</figcaption></figure></div>
   <!-- /reservados-pm -->
-  <!-- barra --><p><strong>Barre de l’étude :</strong> la même barre que dans la section 7 apparaît sous les heures, dans les trois mises en page.</p><!-- /barra -->
+  <!-- barra --><p><strong>Barre de l’étude :</strong> la même barre que dans la section 7 apparaît sous les heures, dans toutes les dispositions.</p><!-- /barra -->
   <p>En haut, tu vois à quelle heure l’étude a <strong>commencé</strong>, l’<strong>heure actuelle</strong>, l’heure à laquelle elle <strong>se termine</strong> et le temps <strong>restant</strong>.</p>
-  <p>Il y a <strong>trois présentations</strong>. Change-les avec le bouton <span class="key">▦</span> en haut ou dans Réglages → Affichage :</p>
+  <p>Il y a <strong>cinq dispositions</strong>. On les change avec le bouton <span class="key">▦</span> en haut ou dans Réglages → Affichage → « Disposition du mode présentation », où chacune est montrée en miniature :</p>
+  <ul>
+    <li><strong>Panneau ordonné:</strong> fond sombre avec une grande case de couleur.</li>
+    <li><strong>Feu tricolore:</strong> tout l’écran change de couleur.</li>
+    <li><strong>Barre:</strong> grand compte à rebours avec une barre de temps ; à la fin, le dépassement apparaît hachuré.</li>
+    <li><strong>Anneau:</strong> un anneau qui se referme, comme dans les applis du téléphone.</li>
+    <li><strong>Niveau:</strong> l’écran se remplit de couleur au fil du temps.</li>
+  </ul>
   <div class="figs">
-    <figure><img width="824" height="1720" src="manual/fr/13-pres-semaforo.webp" alt="Présentation feu tricolore" loading="lazy"><figcaption><strong>Feu tricolore :</strong> tout l’écran change de couleur.</figcaption></figure>
-    <figure><img width="824" height="1720" src="manual/fr/14-pres-clasico.webp" alt="Présentation classique" loading="lazy"><figcaption><strong>Classique :</strong> avec le compteur de commentaires.</figcaption></figure>
+    <figure><img width="824" height="1720" src="manual/fr/13-pres-semaforo.webp" alt="Présentation feu tricolore" loading="lazy"><figcaption><strong>Feu tricolore:</strong> tout l’écran change de couleur.</figcaption></figure>
   </div>
+  <p>Avec le bouton <span class="key">⚙</span> en haut, tu peux ouvrir les <strong>Réglages sans arrêter l’étude</strong>. En les fermant, tu reviens là où tu étais.</p>
   <p>À la fin, le grand bouton indique <strong>« Terminer l’étude »</strong>, puis <strong>« Voir le rapport »</strong>.</p>
 </section>
 
@@ -296,7 +309,7 @@
 <!-- 11 -->
 <section id="ajustes">
   <h2><span class="n">11</span>Réglages</h2>
-  <p>Touche <span class="key">⚙</span> en haut à droite. Les réglages sont enregistrés sur ton appareil et répartis en quatre onglets :</p>
+  <p>Touche <span class="key">⚙</span> en haut à droite. Les réglages sont enregistrés sur ton appareil et répartis en quatre onglets : Pendant l’étude, tu peux aussi les ouvrir avec le <span class="key">⚙</span> de la barre du haut ou du mode présentation : ils s’ouvrent par-dessus et le chronomètre continue.</p>
   <div class="figs">
     <figure><img width="824" height="1720" src="manual/fr/03-ajustes-tiempo.webp" alt="Réglages Temps" loading="lazy"><figcaption>Temps</figcaption></figure>
     <figure><img width="824" height="1720" src="manual/fr/03-ajustes-lectura.webp" alt="Réglages Lecture" loading="lazy"><figcaption>Lecture</figcaption></figure>
@@ -310,7 +323,7 @@
     <tr><td><strong>Temps</strong></td><td>Durée de l’étude (jusqu’à 60 min). Durée de l’<strong>introduction</strong> et de la <strong>conclusion</strong> (de 30 s à 3 min). Visite du responsable de circonscription.</td></tr>
     <tr><td><strong>Lecture</strong></td><td><strong>Vitesse de lecture</strong> du lecteur : Lente (150), Normale (180) ou Rapide (210 mots/min). <strong>Temps par réponse</strong> (de 30 à 90 s ; il sert aussi pour chaque verset, image, note ou point clé).</td></tr>
     <tr><td><strong>Alertes</strong></td><td>Son et vibration (avec des boutons pour les tester). Alerte <strong>paragraphe dépassé</strong>, alerte <strong>« Plus que 5 minutes »</strong> et jusqu’à deux <strong>alertes avant la révision</strong>.<!-- snd --> <strong>Type de son</strong> et <strong>icône dans la barre du téléphone</strong> (section 12).<!-- /snd --></td></tr>
-    <tr><td><strong>Affichage</strong></td><td><strong>Langue</strong>, <strong>thème</strong> clair ou sombre (avec six variantes sombres : graphite, noir AMOLED, bleu nuit, chaud, vert forêt et aubergine ; et six variantes claires : blanc, crème, bleu ciel, vert menthe, lavande et gris perle) et la <strong>disposition du mode présentation</strong>.<!-- barra --> <strong>Barre de l’étude</strong> (activée ou non).<!-- /barra --></td></tr>
+    <tr><td><strong>Affichage</strong></td><td><strong>Langue</strong>, <strong>thème</strong> clair ou sombre (avec six variantes sombres : graphite, noir AMOLED, bleu nuit, chaud, vert forêt et aubergine ; et neuf variantes claires : blanc, crème, bleu ciel, vert menthe, lavande, gris perle, grenat, jaune et vert pomme, que l’on choisit en touchant leur échantillon) et la <strong>disposition du mode présentation</strong>, avec une miniature de chacune.<!-- barra --> <strong>Barre de l’étude</strong> (activée ou non).<!-- /barra --></td></tr>
   </table>
   <p>Si tu changes la vitesse de lecture ou le temps par réponse pendant l’étude, la modification s’appliquera à l’étude suivante.</p>
 </section>
@@ -406,6 +419,10 @@
   <dl class="faq">
     <dt>Puis-je conduire en lisant les paragraphes et les questions dans l’application ?</dt>
     <dd>Non. L’application les affiche uniquement pour calculer les temps. Pour conduire, utilise toujours JW Library ou La Tour de Garde imprimée.</dd>
+    <!-- deshacer --><dt>J’ai touché « Suivant » par erreur.</dt>
+    <dd>Touche <strong>Annuler</strong> dans les 10 secondes. Plus tard, touche le titre de la partie en mode présentation, ou utilise le menu ⋮, et choisis « Revenir à… ». Tu reviens à la partie précédente sans perdre son temps et sans que l’heure de fin change.</dd>
+    <dt>Peut-on l’utiliser en écran partagé ou dans une fenêtre flottante ?</dt>
+    <dd>Oui. L’application s’adapte : quand la place manque, les cartes et les boutons deviennent plus compacts pour que tout tienne.</dd><!-- /deshacer -->
     <dt>Pourquoi La Tour de Garde a-t-elle été téléchargée dans une autre langue ?</dt>
     <dd>La revue est téléchargée dans la langue de l’application. Change la langue avec le bouton du globe et touche de nouveau « Télécharger la revue sur jw.org ».</dd>
     <dt>Elle dit qu’elle ne reconnaît pas le format de l’article.</dt>
@@ -417,7 +434,7 @@
     <dt>Je suis arrivé en retard ou j’ai commencé en retard : que faire ?</dt>
     <dd>Ouvre le paragraphe où vous en êtes et touche « Commencer ici ». L’application répartira le temps restant.</dd>
     <dt>Le discours public s’est terminé en retard.</dt>
-    <dd>Avant de commencer, appuie sur « Changer l’heure de fin » et indique l’heure à laquelle l’étude doit se terminer pour que la réunion finisse à l’heure. L’application raccourcit tout pour finir à cette heure-là. Cette option ne fait que raccourcir l’étude : elle ne l’allonge jamais. Si tu as indiqué l’heure de début de la réunion publique dans Réglages, ce n’est pas nécessaire : l’appli le fait seule.</dd>
+    <dd>Tu n’as rien à faire si tu as indiqué l’heure de début de la réunion (dans Réglages → Temps ou avec le bouton « Heure de début de la réunion » du plan du jour) : l’étude commence 40 minutes plus tard et se termine à l’heure, elle se raccourcit donc d’elle-même. Sinon, indique-la avant de commencer l’étude. S’il y a des annonces à la fin, utilise « Annonces à la fin ».</dd>
     <dt>Les alertes ne sonnent pas.</dt>
     <dd>Vérifie dans Réglages → Alertes qu’elles sont activées, touche « Tester le son » et assure-toi que le téléphone n’est pas en mode silencieux.</dd>
     <dt>Quelles données l’application enregistre-t-elle ?</dt>
