@@ -425,8 +425,6 @@ const d = {
   hideTexts: "Ascunde textele",
   showAllTexts: "Arată toate textele",
   previous: "Anterior",
-  undoAction: "Anulează",
-  undoTo: "înapoi la {label}",
   backTo: "Înapoi la {label}",
   backDone: "Din nou la {label}: timpul continuă",
   errInvalidPdf: "Alege un fișier PDF valid",

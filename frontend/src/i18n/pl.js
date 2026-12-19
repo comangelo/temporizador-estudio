@@ -436,8 +436,6 @@ const d = {
   hideTexts: "Ukryj teksty",
   showAllTexts: "Pokaż wszystkie teksty",
   previous: "Wstecz",
-  undoAction: "Cofnij",
-  undoTo: "wróć do: {label}",
   backTo: "Wróć do: {label}",
   backDone: "Z powrotem: {label} — czas liczy się dalej",
   errInvalidPdf: "Wybierz prawidłowy plik PDF",

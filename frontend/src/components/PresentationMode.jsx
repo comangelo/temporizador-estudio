@@ -20,7 +20,6 @@ import {
   LayoutTemplate,
   Settings,
   Undo2,
-  ChevronDown,
 } from "lucide-react";
 import { formatTime, formatClockTime } from "@/utils/timeFormatters";
 import { isRealQuestion } from "@/utils/timePlan";
@@ -272,25 +271,17 @@ export default function PresentationMode({
   // "Pulsa Esc" solo tiene sentido con teclado (ordenador)
   const hasKeyboard = typeof window !== "undefined" && window.matchMedia?.("(pointer: fine)")?.matches;
   const [showLayoutMenu, setShowLayoutMenu] = useState(false);
-  // Volver al tramo anterior: se pide tocando el título del tramo (sitio discreto, a propósito)
+  // Volver al tramo anterior: botón pequeño ↶ arriba (lejos de los botones grandes) y confirmación
   const [showBack, setShowBack] = useState(false);
   useEffect(() => { setShowBack(false); }, [phase, currentParagraphGroup, currentReviewQuestion]);
-  const backTitle = (className, testid = "presentation-phase-title") => canGoBack ? (
-    <span className="pm-back-wrap">
-      <button type="button" className={`${className} pm-back-title`} onClick={() => setShowBack((v) => !v)}
-        aria-haspopup="menu" aria-expanded={showBack} data-testid={testid}>
-        {phaseInfo.title}<ChevronDown className="pm-back-caret" aria-hidden="true" />
+  const backMenu = showBack && canGoBack && (
+    <span className="pm-back-menu" role="menu" data-testid="presentation-back-menu">
+      <button type="button" role="menuitem" className="pm-back-go" onClick={() => { setShowBack(false); onGoBack?.(); }} data-testid="presentation-go-back">
+        <Undo2 />{t("backTo", { label: backLabel })}
       </button>
-      {showBack && (
-        <span className="pm-back-menu" role="menu" data-testid="presentation-back-menu">
-          <button type="button" role="menuitem" className="pm-back-go" onClick={() => { setShowBack(false); onGoBack?.(); }} data-testid="presentation-go-back">
-            <Undo2 />{t("backTo", { label: backLabel })}
-          </button>
-          <button type="button" role="menuitem" className="pm-back-cancel" onClick={() => setShowBack(false)}>{t("cancel")}</button>
-        </span>
-      )}
+      <button type="button" role="menuitem" className="pm-back-cancel" onClick={() => setShowBack(false)}>{t("cancel")}</button>
     </span>
-  ) : <span className={className} data-testid={testid}>{phaseInfo.title}</span>;
+  );
   // Horizontal (móvil girado, tablet u ordenador): dos columnas en «Panel» y «Semáforo»
   const [isLandscape, setIsLandscape] = useState(
     () => typeof window !== "undefined" && !!window.matchMedia?.("(orientation: landscape)")?.matches
@@ -346,13 +337,22 @@ export default function PresentationMode({
         ) : null}
       </div>
       <div className="flex items-center">
+        {canGoBack && (
+          <span className="relative inline-flex">
+            <Button onClick={() => { setShowLayoutMenu(false); setShowBack((v) => !v); }} variant="ghost" className={`${iconBtn} [&_svg]:size-6`}
+              aria-label={t("backTo", { label: backLabel })} title={t("backTo", { label: backLabel })} aria-haspopup="menu" aria-expanded={showBack} data-testid="presentation-back-button">
+              <Undo2 />
+            </Button>
+            {backMenu}
+          </span>
+        )}
         {onOpenSettings && (
           <Button onClick={() => { setShowLayoutMenu(false); onOpenSettings(); }} variant="ghost" className={`${iconBtn} [&_svg]:size-6`}
             aria-label={t("settings")} title={t("settings")} data-testid="presentation-settings-button">
             <Settings />
           </Button>
         )}
-        <Button onClick={() => setShowLayoutMenu((v) => !v)} variant="ghost" className={`${iconBtn} [&_svg]:size-6`}
+        <Button onClick={() => { setShowLayoutMenu((v) => !v); setShowBack(false); }} variant="ghost" className={`${iconBtn} [&_svg]:size-6`}
           aria-label={t("changeLayout")} title={t("changeLayout")} data-testid="presentation-layout-button">
           <LayoutTemplate />
         </Button>
@@ -550,8 +550,8 @@ export default function PresentationMode({
   const statusCore = (big) => (
     <>
       <p className="text-xs md:text-sm font-bold tracking-[0.25em] opacity-90">{indicatorText}</p>
-      <p className={`${big ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"} landscape:text-2xl font-black uppercase tracking-wide mt-1 flex items-center justify-center gap-2`}>
-        {backTitle("")}
+      <p className={`${big ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"} landscape:text-2xl font-black uppercase tracking-wide mt-1 flex items-center justify-center gap-2`} data-testid="presentation-phase-title">
+        {phaseInfo.title}
       </p>
       {phaseInfo.subtitle && <p className="text-base md:text-lg opacity-80">{phaseInfo.subtitle}</p>}
       <p className={`${big ? "text-7xl md:text-8xl" : "text-6xl md:text-7xl"} landscape:text-6xl font-extralight tabular-nums leading-none mt-2`}>{formatTime(phaseElapsedTime)}</p>
@@ -592,10 +592,17 @@ export default function PresentationMode({
             </div>
           )}
           <div className="pm-top-actions">
+            {canGoBack && (
+              <span className="relative inline-flex">
+                <button className="pm-ring-icon" onClick={() => { setShowLayoutMenu(false); setShowBack((v) => !v); }} aria-label={t("backTo", { label: backLabel })}
+                  aria-haspopup="menu" aria-expanded={showBack} data-testid="presentation-back-button"><Undo2 /></button>
+                {backMenu}
+              </span>
+            )}
             {onOpenSettings && (
               <button className="pm-ring-icon" onClick={() => { setShowLayoutMenu(false); onOpenSettings(); }} aria-label={t("settings")} data-testid="presentation-settings-button"><Settings /></button>
             )}
-            <button className="pm-ring-icon" onClick={() => setShowLayoutMenu((v) => !v)} aria-label={t("changeLayout")} data-testid="presentation-layout-button"><LayoutTemplate /></button>
+            <button className="pm-ring-icon" onClick={() => { setShowLayoutMenu((v) => !v); setShowBack(false); }} aria-label={t("changeLayout")} data-testid="presentation-layout-button"><LayoutTemplate /></button>
             {studyStarted && phase !== PHASES.FINISHED && (
               <button className="pm-ring-icon" onClick={onToggleTimer} aria-label={isTimerRunning ? t("pause") : t("resume")} data-testid="presentation-toggle-timer">
                 {isTimerRunning ? <Pause /> : <Play />}
@@ -652,7 +659,7 @@ export default function PresentationMode({
               return (
                 <div className="pm-compact">
                   <div className="pm-compact-head">
-                    {backTitle("pm-compact-title")}
+                    <span className="pm-compact-title" data-testid="presentation-phase-title">{phaseInfo.title}</span>
                     {phaseInfo.subtitle && <span className="pm-compact-sub">{phaseInfo.subtitle}</span>}
                   </div>
                   {fit === "mini" && (
@@ -701,7 +708,7 @@ export default function PresentationMode({
             })() : (
             <>
             <div className="pm-phase">
-              {backTitle("pm-phase-title")}
+              <span className="pm-phase-title" data-testid="presentation-phase-title">{phaseInfo.title}</span>
               {phaseInfo.subtitle && <span className="pm-phase-sub">{phaseInfo.subtitle}</span>}
             </div>
             <span className="pm-ring-chip" data-testid="presentation-status">

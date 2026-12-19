@@ -414,8 +414,6 @@ const d = {
   hideTexts: "Nascondi testi",
   showAllTexts: "Mostra tutti i testi",
   previous: "Precedente",
-  undoAction: "Annulla",
-  undoTo: "torna a {label}",
   backTo: "Torna a {label}",
   backDone: "Di nuovo su {label}: il suo tempo continua",
   errInvalidPdf: "Scegli un file PDF valido",

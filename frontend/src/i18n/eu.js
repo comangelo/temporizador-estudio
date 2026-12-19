@@ -414,8 +414,6 @@ const eu = {
   hideTexts: "Ezkutatu testuak",
   showAllTexts: "Ikusi testu guztiak",
   previous: "Aurrekoa",
-  undoAction: "Desegin",
-  undoTo: "itzuli hona: {label}",
   backTo: "Itzuli hona: {label}",
   backDone: "Berriro {label}: bere denborak aurrera darrai",
   errInvalidPdf: "Mesedez, aukeratu baliozko PDF fitxategi bat",

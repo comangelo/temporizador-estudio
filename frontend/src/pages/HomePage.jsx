@@ -56,7 +56,6 @@ import PresentationMode, { DEFAULT_LAYOUT } from "@/components/PresentationMode"
 // Import refactored components
 import { UploadZone } from "@/components/UploadZone";
 import { SettingsSheet, speedLabel } from "@/components/SettingsSheet";
-import { UndoPill } from "@/components/UndoPill";
 import { PtVariantDialog } from "@/components/PtVariantDialog";
 import { AnalysisSummary } from "@/components/AnalysisSummary";
 import EndEarly from "@/components/EndEarly";
@@ -111,9 +110,6 @@ function segmentExtras(questions, refs) {
   };
   return x.refs.length || x.scriptures || x.images || x.notes || x.highlights ? x : undefined;
 }
-
-// Segundos que se ofrece «Deshacer» tras pulsar «Siguiente»
-const UNDO_WINDOW_MS = 10000;
 
 export default function HomePage() {
   useLanguage(); // vuelve a pintar la pantalla al cambiar de idioma
@@ -335,12 +331,6 @@ export default function HomePage() {
   const undoStackRef = useRef([]);
   const lastAdvanceRef = useRef(0);
   const [undoDepth, setUndoDepth] = useState(0);
-  const [undoOffer, setUndoOffer] = useState(null); // { label, until, id }
-  useEffect(() => {
-    if (!undoOffer) return;
-    const id = setTimeout(() => setUndoOffer(null), Math.max(0, undoOffer.until - Date.now()));
-    return () => clearTimeout(id);
-  }, [undoOffer]);
   
   // State for editing end time on initial screen (before PDF upload)
 
@@ -1176,7 +1166,7 @@ export default function HomePage() {
   }) : null;
   const studyLive = !!(startTime && studyPhase !== 'finished');
   useEffect(() => {
-    if (!studyLive) { undoStackRef.current = []; setUndoDepth(0); setUndoOffer(null); }
+    if (!studyLive) { undoStackRef.current = []; setUndoDepth(0); }
   }, [studyLive]);
   // ===== Deshacer «Siguiente» / volver al tramo anterior =====
   // Volver atrás es «como si nunca se hubiera pulsado Siguiente»: se restaura el tramo
@@ -1209,7 +1199,6 @@ export default function HomePage() {
     const snap = snapshotStudy();
     undoStackRef.current.push(snap);
     setUndoDepth(undoStackRef.current.length);
-    setUndoOffer({ label: snap.label, until: Date.now() + UNDO_WINDOW_MS, id: Date.now() });
   };
   // Un doble toque accidental no debe saltar dos tramos
   const tooSoon = () => {
@@ -1227,7 +1216,6 @@ export default function HomePage() {
   const goBack = () => {
     const snap = undoStackRef.current.pop();
     setUndoDepth(undoStackRef.current.length);
-    setUndoOffer(null);
     if (!snap || !studyLive) return;
     const added = Math.max(0, elapsedTime - snap.elapsedAt);
     const sum = (cs) => [...Object.values(cs.paragraphs), ...Object.values(cs.review)].reduce((a, b) => a + b, 0);
@@ -1926,10 +1914,6 @@ export default function HomePage() {
       )}
 
       <PtVariantDialog darkMode={darkMode} />
-      {undoOffer && studyLive && (
-        <UndoPill key={undoOffer.id} offer={undoOffer} onUndo={goBack}
-          bottom={isPresentationMode ? 'calc(env(safe-area-inset-bottom) + 118px)' : showActionBar ? 'calc(env(safe-area-inset-bottom) + 112px)' : 'calc(env(safe-area-inset-bottom) + 24px)'} />
-      )}
       {(!appMode || appTab === 'settings' || settingsAsPanel) && (
       <div className={appMode && !settingsAsPanel ? 'app-main' : undefined} style={appMode && !settingsAsPanel ? { paddingBottom: 'calc(var(--app-tabbar-h) + env(safe-area-inset-bottom) + 24px)' } : undefined}>
       <SettingsSheet

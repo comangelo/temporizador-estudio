@@ -414,8 +414,6 @@ const d = {
   hideTexts: "Texte ausblenden",
   showAllTexts: "Alle Texte anzeigen",
   previous: "Zurück",
-  undoAction: "Rückgängig",
-  undoTo: "zurück zu {label}",
   backTo: "Zurück zu {label}",
   backDone: "Wieder bei {label}: die Zeit läuft weiter",
   errInvalidPdf: "Bitte eine gültige PDF-Datei wählen",

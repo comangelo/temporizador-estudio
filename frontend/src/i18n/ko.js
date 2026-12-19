@@ -304,8 +304,6 @@ const d = {
   hideTexts: "본문 숨기기",
   showAllTexts: "모든 본문 보기",
   previous: "이전",
-  undoAction: "되돌리기",
-  undoTo: "{label}(으)로 돌아가기",
   backTo: "{label}(으)로 돌아가기",
   backDone: "{label}(으)로 돌아왔습니다: 시간은 계속 흐릅니다",
   errInvalidPdf: "올바른 PDF 파일을 선택하세요",

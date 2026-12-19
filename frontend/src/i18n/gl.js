@@ -414,8 +414,6 @@ const gl = {
   hideTexts: "Ocultar textos",
   showAllTexts: "Ver todos os textos",
   previous: "Anterior",
-  undoAction: "Desfacer",
-  undoTo: "volver a {label}",
   backTo: "Volver a {label}",
   backDone: "De volta en {label}: o seu tempo segue contando",
   errInvalidPdf: "Por favor, escolle un ficheiro PDF válido",

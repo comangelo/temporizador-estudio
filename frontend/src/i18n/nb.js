@@ -414,8 +414,6 @@ const d = {
   hideTexts: "Skjul tekstene",
   showAllTexts: "Vis alle tekstene",
   previous: "Forrige",
-  undoAction: "Angre",
-  undoTo: "tilbake til {label}",
   backTo: "Tilbake til {label}",
   backDone: "Tilbake på {label}: tiden går videre",
   errInvalidPdf: "Velg en gyldig PDF-fil",
