@@ -18,6 +18,7 @@ import {
   AlertCircle,
   Star,
   LayoutTemplate,
+  Settings,
 } from "lucide-react";
 import { formatTime, formatClockTime } from "@/utils/timeFormatters";
 import { isRealQuestion } from "@/utils/timePlan";
@@ -93,6 +94,7 @@ export default function PresentationMode({
   studyBar = null,   // barra del estudio (dónde vas / dónde deberías ir)
   layout: layoutProp = DEFAULT_LAYOUT,
   onLayoutChange,
+  onOpenSettings,
 }) {
   const [currentTime, setCurrentTime] = useState(new Date());
 
@@ -103,7 +105,8 @@ export default function PresentationMode({
 
   // Salir con Esc (también cuando el navegador no está en pantalla completa)
   useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onExit?.(); };
+    // Con los Ajustes abiertos, Escape solo cierra los Ajustes
+    const onKey = (e) => { if (e.key === "Escape" && !document.querySelector('[data-testid="settings-sheet"]')) onExit?.(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onExit]);
@@ -319,6 +322,12 @@ export default function PresentationMode({
         ) : null}
       </div>
       <div className="flex items-center">
+        {onOpenSettings && (
+          <Button onClick={() => { setShowLayoutMenu(false); onOpenSettings(); }} variant="ghost" className={`${iconBtn} [&_svg]:size-6`}
+            aria-label={t("settings")} title={t("settings")} data-testid="presentation-settings-button">
+            <Settings />
+          </Button>
+        )}
         <Button onClick={() => setShowLayoutMenu((v) => !v)} variant="ghost" className={`${iconBtn} [&_svg]:size-6`}
           aria-label={t("changeLayout")} title={t("changeLayout")} data-testid="presentation-layout-button">
           <LayoutTemplate />
@@ -559,6 +568,9 @@ export default function PresentationMode({
             </div>
           )}
           <div className="pm-top-actions">
+            {onOpenSettings && (
+              <button className="pm-ring-icon" onClick={() => { setShowLayoutMenu(false); onOpenSettings(); }} aria-label={t("settings")} data-testid="presentation-settings-button"><Settings /></button>
+            )}
             <button className="pm-ring-icon" onClick={() => setShowLayoutMenu((v) => !v)} aria-label={t("changeLayout")} data-testid="presentation-layout-button"><LayoutTemplate /></button>
             {studyStarted && phase !== PHASES.FINISHED && (
               <button className="pm-ring-icon" onClick={onToggleTimer} aria-label={isTimerRunning ? t("pause") : t("resume")} data-testid="presentation-toggle-timer">

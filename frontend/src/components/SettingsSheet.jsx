@@ -41,8 +41,8 @@ function Frame({ inline, open, onOpenChange, className, children }) {
   if (inline) return <div className="app-settings" data-testid="settings-screen">{children}</div>;
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right"
-        className={`w-full sm:max-w-md p-0 flex flex-col gap-0 ${className} [&>button]:text-current [&>button]:opacity-80 [&>button]:top-5`}
+      <SheetContent side="right" overlayClassName="z-[10000]"
+        className={`z-[10000] w-full sm:max-w-md p-0 flex flex-col gap-0 ${className} [&>button]:text-current [&>button]:opacity-80 [&>button]:top-5`}
         data-testid="settings-sheet">
         {children}
       </SheetContent>

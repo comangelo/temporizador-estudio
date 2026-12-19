@@ -1179,7 +1179,10 @@ export default function HomePage() {
   };
   const showActionBar = !!analysisResult && !isPresentationMode && !isDesktop && !!nextStep && (!appMode || appTab === 'study');
   // La barra de pestañas se esconde durante el estudio para no distraer (como las apps de cronómetro)
-  const tabBarVisible = appMode && !isPresentationMode && !(startTime && studyPhase !== 'finished');
+  const studyLive = !!(startTime && studyPhase !== 'finished');
+  const tabBarVisible = appMode && !isPresentationMode && !studyLive;
+  // Durante el estudio (app) no hay pestañas: los Ajustes se abren como panel desde la barra de arriba
+  const settingsAsPanel = appMode && (studyLive || isPresentationMode);
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${darkMode ? currentTheme?.bg || 'bg-zinc-900' : 'bg-stone-50'}`}>
@@ -1200,6 +1203,9 @@ export default function HomePage() {
           onBack={appTab === 'history' && historyReportId ? () => window.history.back() : undefined}
           actions={appTab === 'study' && analysisResult ? (
             <>
+              {settingsAsPanel && (
+                <AppIconButton icon={Settings} label={t('settings')} onClick={() => setSettingsOpen(true)} testid="app-settings-btn" />
+              )}
               <AppIconButton icon={Maximize} label={t('presentation')} onClick={enterPresentationMode} testid="presentation-mode-btn" />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -1808,10 +1814,10 @@ export default function HomePage() {
       )}
 
       <PtVariantDialog darkMode={darkMode} />
-      {(!appMode || appTab === 'settings') && (
-      <div className={appMode ? 'app-main' : undefined} style={appMode ? { paddingBottom: 'calc(var(--app-tabbar-h) + env(safe-area-inset-bottom) + 24px)' } : undefined}>
+      {(!appMode || appTab === 'settings' || settingsAsPanel) && (
+      <div className={appMode && !settingsAsPanel ? 'app-main' : undefined} style={appMode && !settingsAsPanel ? { paddingBottom: 'calc(var(--app-tabbar-h) + env(safe-area-inset-bottom) + 24px)' } : undefined}>
       <SettingsSheet
-        inline={appMode}
+        inline={appMode && !settingsAsPanel}
         open={settingsOpen}
         onOpenChange={setSettingsOpen}
         tab={settingsTab}
@@ -1880,6 +1886,7 @@ export default function HomePage() {
           isTimerRunning={isTimerRunning}
           onToggleTimer={toggleTimer}
           onExit={exitPresentationMode}
+          onOpenSettings={() => setSettingsOpen(true)}
           phase={studyPhase}
           currentParagraphGroup={currentParagraphGroup}
           groupedParagraphs={groupedParagraphs}
